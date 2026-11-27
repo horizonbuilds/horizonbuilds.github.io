@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf5ea">
+<title>Singer 2263 Tradition · המדריך המלא</title>
+<meta name="description" content="הסבר מפורט ומדויק על מכונת התפירה Singer 2263 Tradition: חלקים, השחלה, חוגים, תפרים, חור כפתור, תקלות ותחזוקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf5ea; --paper:#fffdf8; --ink:#2a2320; --muted:#6d625a;
+  --red:#c8322b; --red-d:#9d2420; --teal:#1f6f6b; --gold:#e0a526; --line:#e6d9c3;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.65;
+  padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
+h1,h2,h3{line-height:1.25;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,245,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px dashed var(--line)}
+nav .row{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none;max-width:860px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;padding:6px 13px;border-radius:99px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+nav a.on{background:var(--red);color:#fff;border-color:var(--red)}
+.hero{padding:34px 0 26px;position:relative;overflow:hidden}
+.hero .tag{display:inline-block;background:var(--ink);color:var(--cream);font-weight:700;font-size:13px;letter-spacing:.06em;padding:4px 12px;border-radius:99px}
+.hero h1{font-size:clamp(34px,9vw,60px);font-weight:800;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 18px}
+.thread{width:100%;height:70px;display:block;margin:6px 0 4px}
+.thread path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:9 9;animation:sew 14s linear infinite}
+@keyframes sew{to{stroke-dashoffset:-360}}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.chip{background:var(--paper);border:1.5px dashed #d8c7a6;border-radius:14px;padding:12px 8px;text-align:center}
+.chip b{display:block;font-size:26px;color:var(--red);font-weight:800;line-height:1.1}
+.chip span{font-size:13.5px;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+section{padding:34px 0 8px}
+section>.wrap>h2{font-size:30px;font-weight:800;margin-bottom:6px}
+section>.wrap>h2::before{content:"";display:inline-block;width:34px;height:0;border-top:4px dotted var(--red);margin-inline-end:10px;vertical-align:middle}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:12px 0;position:relative}
+.card.stitch{border:1.5px dashed #d8c7a6}
+.note,.imp,.cau{border-radius:14px;padding:12px 15px;margin:12px 0;font-size:16px}
+.note{background:#e7f2f0;border-inline-start:5px solid var(--teal)}
+.imp{background:#fff3d6;border-inline-start:5px solid var(--gold)}
+.cau{background:#fde6e3;border-inline-start:5px solid var(--red)}
+.note>b:first-child,.imp>b:first-child,.cau>b:first-child{display:block;font-size:13px;letter-spacing:.05em;margin-bottom:2px}
+.machine{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.machine svg{width:100%;height:auto;display:block}
+.hot{cursor:pointer}
+.hot circle.dot{fill:var(--red);stroke:#fff;stroke-width:2;transition:.15s}
+.hot text{fill:#fff;font-size:11px;font-weight:800;text-anchor:middle;pointer-events:none}
+.hot.on circle.dot{fill:var(--ink);r:12}
+.hot circle.halo{fill:var(--red);opacity:.2;animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.5);opacity:0}}
+#partInfo{margin-top:10px;background:var(--cream);border-radius:14px;padding:12px 15px;min-height:96px}
+#partInfo h3{font-size:19px}
+#partInfo .en{color:var(--muted);font-size:13px;direction:ltr;text-align:right}
+.seg{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.seg button,.pill{font:inherit;font-weight:500;font-size:15px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 15px;border-radius:99px;cursor:pointer}
+.seg button.on,.pill.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.parts{display:grid;gap:8px;margin-top:8px}
+.part{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:right;font:inherit;color:inherit;width:100%}
+.part.on{border-color:var(--red);box-shadow:0 0 0 2px #c8322b33}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.part b{display:block;line-height:1.3}
+.part small{color:var(--muted);display:block;line-height:1.4;margin-top:2px;font-size:14.5px}
+.back-badge{font-size:11px;background:var(--teal);color:#fff;border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer;user-select:none}
+.check:last-child{border:0}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;border:2px solid var(--red);border-radius:8px;margin:2px 0 0;background:#fff;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--red)}
+.check input:checked::after{content:"✓";color:#fff;font-weight:800;font-size:17px}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.progress{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 62px 14px 14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:10px 0}
+.steps li::before{content:counter(s);position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;box-shadow:0 0 0 4px #c8322b22}
+.steps li b.t{display:block;font-size:18px;margin-bottom:2px}
+.stage{margin-top:26px}
+.stage h3{font-size:22px;margin-bottom:2px}
+.dials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.dial{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 4px 10px;text-align:center}
+.dial svg{width:100%;max-width:140px;height:auto}
+.dial .lab{font-weight:700;font-size:14px}
+.dial .val{font-size:22px;font-weight:800;color:var(--red);line-height:1.1;min-height:26px}
+.dial .hint{font-size:12.5px;color:var(--muted);line-height:1.25;padding:0 4px;min-height:32px}
+.selector{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:16px;padding:12px 16px;margin:10px 0}
+.selector .sym{font-size:30px;line-height:1;color:var(--gold);font-weight:800;min-width:48px;text-align:center;direction:ltr}
+.selector small{opacity:.8;display:block;font-size:14px;line-height:1.35}
+.rgrid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 0;font-size:16px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:500}
+.tblwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#f4ead6;font-size:14px}
+tr:last-child td{border:0}
+.frow{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:8px 0}
+.ft{font-weight:700;margin-bottom:6px}
+.fchips{display:grid;grid-template-columns:repeat(4,auto);gap:6px;justify-content:start}
+.fchips span{background:var(--cream);border-radius:10px;padding:4px 10px;font-weight:500;font-size:15px;line-height:1.35}
+.fchips i{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
+.ftip{margin-top:7px;font-size:14.5px;color:var(--muted)}
+@media (max-width:430px){.fchips{grid-template-columns:1fr 1fr}}
+.search{width:100%;font:inherit;font-size:17px;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);margin:6px 0 12px;color:var(--ink)}
+.search:focus{outline:none;border-color:var(--red)}
+details.tr{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+details.tr summary{padding:13px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.tr summary::-webkit-details-marker{display:none}
+details.tr summary::after{content:"＋";color:var(--red);font-size:20px}
+details.tr[open] summary::after{content:"－"}
+details.tr .in{padding:0 16px 14px}
+.cause{border-top:1px dashed var(--line);padding:9px 0}
+.cause b{color:var(--red-d)}
+.cause span{display:block}
+.empty{display:none;text-align:center;color:var(--muted);padding:14px}
+.spec td:first-child{color:var(--muted);width:34%}
+.spec table{min-width:0}
+.src{font-size:13px;color:var(--muted)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px}
+footer ul{padding-inline-start:18px}
+footer li{margin:5px 0;word-break:break-word}
+.chip b .ltr{font:inherit;color:inherit;margin:0;display:inline}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline}
+@media (prefers-reduced-motion:reduce){.thread path,.hot circle.halo{animation:none}html{scroll-behavior:auto}}
+@media (min-width:640px){.parts{grid-template-columns:1fr 1fr}.chips{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+
+<nav><div class="row" id="nav">
+  <a href="#intro">היכרות</a><a href="#parts">החלקים</a><a href="#ready">הכנה</a><a href="#dials">החוגים</a><a href="#recipes">מתכונים</a><a href="#fabric">בדים ומחטים</a><a href="#fix">תקלות</a><a href="#care">תחזוקה</a><a href="#specs">נתונים</a>
+</div></nav>
+
+<header class="hero" id="intro"><div class="wrap">
+  <span class="tag">SINGER · TRADITION</span>
+  <h1>הכירו את ה־<em>2263</em></h1>
+  <p class="lead">מכונת תפירה מכנית לבית, שנבנתה בשביל מי שמתחיל: 23 תפרים, חור כפתור אוטומטי בארבעה שלבים, חוגים גדולים וברורים. המדריך הזה עובר איתכם מהקופסה ועד התפר הראשון, ומה לעשות כשמשהו משתבש.</p>
+  <svg class="thread" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35 C 40 5, 60 65, 100 35 S 160 5, 200 35 S 260 65, 300 35 S 360 5, 400 35"/></svg>
+  <div class="chips">
+    <div class="chip"><b>23</b><span>תפרים מובנים</span></div>
+    <div class="chip"><b>4</b><span>שלבים לחור כפתור</span></div>
+    <div class="chip"><b>4 / 5</b><span>מ״מ אורך / רוחב תפר מרבי</span></div>
+    <div class="chip"><b>70W</b><span>הספק המנוע</span></div>
+    <div class="chip"><b>3–5</b><span>מתיחה רגילה (מתוך 9)</span></div>
+    <div class="chip"><b>Class 15</b><span>סוג הסליל התחתון</span></div>
+  </div>
+  <div class="note" style="margin-top:18px"><b>איך לקרוא</b>הכול מבוסס על המדריך הרשמי של סינגר לדגם 2263 ועל דפי המוצר של היצרן. מה שלא מוסכם בין המקורות מסומן במפורש בסוף, בפרק ״נתונים ומקורות״.</div>
+</div></header>
+
+<section id="parts"><div class="wrap">
+  <h2>החלקים</h2>
+  <p class="sub">לחצו על מספר באיור, או על שורה ברשימה. חלק מהחלקים נמצאים בגב המכונה, והם מסומנים בהתאם.</p>
+  <div class="machine">
+    <svg viewBox="0 0 450 270" id="mach" role="img" aria-label="איור סכמתי של המכונה, מבט מלפנים">
+      <rect x="14" y="196" width="400" height="44" rx="16" fill="#efe2c7" stroke="#cdb98f" stroke-width="2"/>
+      <rect x="26" y="206" width="190" height="24" rx="8" fill="#e2d1ad" stroke="#cdb98f"/>
+      <text x="121" y="223" text-anchor="middle" font-size="11" fill="#7a6a4a">תא אחסון · זרוע חופשית</text>
+      <rect x="340" y="62" width="74" height="140" rx="12" fill="#fffdf8" stroke="#cdb98f" stroke-width="2"/>
+      <rect x="34" y="40" width="380" height="104" rx="34" fill="#fffdf8" stroke="#cdb98f" stroke-width="2"/>
+      <rect x="34" y="40" width="82" height="150" rx="22" fill="#fff" stroke="#cdb98f" stroke-width="2"/>
+      <ellipse cx="428" cy="102" rx="12" ry="34" fill="#e8dcc2" stroke="#cdb98f" stroke-width="2"/>
+      <rect x="236" y="24" width="30" height="16" rx="3" fill="#c8322b"/>
+      <line x1="251" y1="40" x2="251" y2="44" stroke="#9d2420" stroke-width="3"/>
+      <path d="M150 42 Q190 8 230 42" fill="none" stroke="#cdb98f" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="190" cy="98" r="26" fill="#2a2320"/><circle cx="190" cy="98" r="19" fill="#3d332f" stroke="#e0a526" stroke-dasharray="3 4"/>
+      <circle cx="262" cy="98" r="17" fill="#2a2320"/><circle cx="262" cy="98" r="10" fill="#3d332f"/>
+      <circle cx="312" cy="98" r="17" fill="#2a2320"/><circle cx="312" cy="98" r="10" fill="#3d332f"/>
+      <circle cx="78" cy="68" r="11" fill="#2a2320"/>
+      <rect x="66" y="108" width="14" height="30" rx="4" fill="#c8322b"/>
+      <line x1="90" y1="120" x2="90" y2="186" stroke="#8a8a8a" stroke-width="3"/>
+      <path d="M78 186 h30 l6 8 h-42z" fill="#d8d0c0" stroke="#9d9484"/>
+      <rect x="100" y="146" width="12" height="10" rx="2" fill="#6d625a"/>
+      <rect x="352" y="160" width="40" height="10" rx="5" fill="#6d625a"/>
+      <circle cx="352" cy="68" r="9" fill="#e8dcc2" stroke="#cdb98f"/>
+      <g id="hots"></g>
+    </svg>
+    <div id="partInfo"><h3>בחרו חלק</h3><p style="margin:4px 0 0;color:var(--muted)">הסבר קצר על כל חלק יופיע כאן.</p></div>
+  </div>
+  <div class="seg" id="partFilter">
+    <button class="on" data-f="all">הכול</button><button data-f="front">חזית</button><button data-f="back">גב המכונה</button><button data-f="needle">אזור המחט</button>
+  </div>
+  <div class="parts" id="partList"></div>
+  <div class="note"><b>הערה</b>האיור הוא סכמה להמחשה בלבד, לא שרטוט מדויק. מיקום החלקים האמיתי מופיע בשרטוטים שבמדריך ועל המכונה עצמה.</div>
+
+  <h3 style="margin-top:28px;font-size:23px">מה בקופסה</h3>
+  <p class="sub">הרשימה לפי המדריך הרשמי. סמנו ככל שאתם מוצאים, זה נשמר בטלפון שלכם.</p>
+  <div class="card" id="boxList"></div>
+  <div class="progress"><i id="boxBar"></i></div>
+  <div class="note"><b>הערה</b>היצרן שומר לעצמו את הזכות לשנות מראה ואביזרים. ייתכן שבחבילה שלכם יהיו הבדלים קטנים, למשל כיסוי רך שמצורף בחלק מהשווקים.</div>
+</div></section>
+
+<section id="ready"><div class="wrap">
+  <h2>הכנה לתפירה</h2>
+  <p class="sub">חמישה שלבים, פעם אחת בהתחלה. אחר כך זה נהיה אוטומטי.</p>
+  <ol class="steps" id="readySteps"></ol>
+
+  <div class="stage">
+    <h3>הטקס לפני כל תפר</h3>
+    <p class="sub" style="margin-bottom:6px">רשימת בדיקה קצרה שחוסכת את רוב התקלות.</p>
+    <div class="card" id="ritual"></div>
+    <div class="progress"><i id="ritBar"></i></div>
+  </div>
+</div></section>
+
+<section id="dials"><div class="wrap">
+  <h2>שלושה חוגים, וזה כל הסוד</h2>
+  <p class="sub">כל תפר נקבע על ידי בורר התפר, חוג האורך וחוג הרוחב. את המתיחה מכוונים בנפרד. החץ הכחול שעל המכונה הוא נקודת הייחוס של כולם.</p>
+  <div class="card stitch">
+    <b>תפרים שחורים ותפרים כחולים</b>
+    <p style="margin:6px 0 0"><b style="color:var(--ink)">שחורים:</b> מסובבים את הבורר עד שהוא ננעל מתחת לחץ הכחול. אורך בין 0 ל־4 (4 הוא הארוך ביותר), רוחב בין 0 ל־5.</p>
+    <p style="margin:6px 0 0"><b style="color:var(--teal)">כחולים:</b> אותו דבר עם הבורר, אבל חוג האורך חייב לעמוד על <b>S1</b>, אחרת התפר לא ייתפר. את הרוחב מגדירים רחב, 3 עד 5, או פחות אם רוצים מראה צר יותר.</p>
+  </div>
+  <div class="imp"><b>חשוב</b>רוחב התפר קובע גם את מיקום המחט. סימון האמצע בין 2 ל־3 הוא תפר ישר עם מחט במרכז. לכיוון 0 המחט זזה שמאלה, לכיוון 5 ימינה.</div>
+
+  <h3 style="margin-top:26px;font-size:23px">מה להגדיר למשימה שלי</h3>
+  <p class="sub">בחרו משימה וראו איך החוגים צריכים להיראות.</p>
+  <div class="rgrid" id="taskPills"></div>
+  <div id="taskOut"></div>
+</div></section>
+
+<section id="recipes"><div class="wrap">
+  <h2>מתכונים לתפירה</h2>
+  <p class="sub">הוראות צעד אחר צעד לפעולות העיקריות, לפי המדריך הרשמי.</p>
+  <div id="recipeList"></div>
+</div></section>
+
+<section id="fabric"><div class="wrap">
+  <h2>בדים, מחטים ומתיחה</h2>
+  <p class="sub">הטבלה לפי נספח המדריך. מחט נכונה לבד היא חצי מהעבודה.</p>
+  <div class="seg" id="fabSeg">
+    <button class="on" data-w="light">בד קל</button><button data-w="medium">בד בינוני</button><button data-w="heavy">בד כבד</button>
+  </div>
+  <div id="fabHost"></div>
+  <div class="card">
+    <b>מתיחה (המספר שבחוג העליון)</b>
+    <p style="margin:6px 0 0">הסקאלה היא 0 עד 9, ורוב התפירה נעשית בין <b>3 ל־5</b>. תפרים יוצאים מאוזנים כשחוט העליון נראה למעלה והתחתון למטה.</p>
+    <dl class="kv"><dt>חוט עליון רפוי</dt><dd>מעלים את המספר</dd><dt>חוט תחתון נראה למעלה</dt><dd>מורידים את המספר</dd><dt>תפר קישוט או חור כפתור</dt><dd>מורידים בנקודה או שתיים</dd><dt>תפר זמני שצריך לפרום</dt><dd>מורידים</dd><dt>כיווץ</dt><dd>מעלים</dd></dl>
+  </div>
+  <div class="cau"><b>לולאות גדולות בצד התחתון</b>זו לא בעיית מתיחה. זה סימן שהחוט העליון לא הושחל נכון, ואז אין לו בכלל מתיחה. עברו לפרק ״תקלות״.</div>
+  <div class="note"><b>טיפ יציבות</b>בדים דקים, גמישים או צפופי תפר נהנים ממייצב (בד תומך) מתחת לתפר. המדריך ממליץ עליו לקישוטים, לחורי כפתור ולבדים שמתכווצים.</div>
+</div></section>
+
+<section id="fix"><div class="wrap">
+  <h2>תקלות ופתרונות</h2>
+  <p class="sub">כתבו מה קורה, למשל ״לולאות״, ״מחט״ או ״לא תופרת״. הרשימה בנויה על פרק התקלות במדריך.</p>
+  <input class="search" id="fixSearch" type="search" placeholder="חיפוש תקלה" autocomplete="off">
+  <div id="fixList"></div>
+  <div class="empty" id="fixEmpty">לא נמצאה תקלה כזאת. נסו מילה אחרת, או פנו לשירות סינגר מורשה.</div>
+  <div class="imp"><b>המבחן שפותר הרבה</b>הרימו את רגלית המכונה והשחילו עד המחט, בלי להכניס את החוט מתחת לרגלית. משכו את החוט שמאלה: הוא צריך לזוז בחופשיות. הורידו את הרגלית ומשכו שוב: עכשיו אתם אמורים להרגיש התנגדות. אם אין התנגדות בשום מצב, פרמו את ההשחלה והשחילו מחדש.</div>
+</div></section>
+
+<section id="care"><div class="wrap">
+  <h2>תחזוקה</h2>
+  <p class="sub">כמה דקות קבועות, ומכונה כזאת מחזיקה שנים.</p>
+  <div class="card stitch"><b>מחט: מתי להחליף</b>
+    <p style="margin:6px 0 0">בערך אחרי כל 4 פרויקטים או כ־16 שעות תפירה. מחט בלויה מתגלה בנגיעות בבד, ברעש פקיעה קל או בבעיות תפר. מחט עקומה, קהה או פגומה מחליפים מיד. מומלץ מחטי SINGER.</p>
+    <ol style="margin:8px 0 0;padding-inline-start:20px">
+      <li>נתקו מהחשמל והרימו את הרגלית.</li>
+      <li>שחררו את בורג מהדק המחט בסיבוב לכיוונכם.</li>
+      <li>הוציאו את המחט הישנה.</li>
+      <li>הכניסו את החדשה <b>עד הסוף למעלה</b>.</li>
+      <li>הדקו את הבורג בסיבוב לכיוון הגב.</li>
+    </ol></div>
+  <div class="card stitch"><b>ניקוי ושמן: אחת לשבוע בשימוש יומיומי</b>
+    <ol style="margin:8px 0 0;padding-inline-start:20px">
+      <li><b>נתקו את התקע</b> מהשקע.</li>
+      <li>פתחו את הכיסוי הצירי שבחזית, ושחררו את ברגי פלטת המחט במברג ה־L. הסירו את הפלטה.</li>
+      <li>הוציאו את בית הסליל ונקו עם המברשת סביב שיני ההזנה.</li>
+      <li>דחפו החוצה את שתי זרועות הנעילה של הוו, הסירו את מכסה מסלול הוו ואת הוו, ונקו בבד רך.</li>
+      <li>טיפה <b>אחת</b> של שמן מכונות תפירה על הציר המרכזי של הוו ושל מסלול הוו.</li>
+      <li>סובבו את גלגל היד לכיוונכם עד שמסלול הוו נראה כחצי ירח בצד שמאל. החזיקו את הוו בציר המרכזי והחזירו אותו כך שייראה חצי ירח בצד ימין.</li>
+      <li>החזירו את מכסה המסלול, את זרועות הנעילה, את בית הסליל והסליל, ואת פלטת המחט. הדקו היטב.</li>
+    </ol></div>
+  <div class="card"><b>החלפת נורה</b>
+    <p style="margin:6px 0 0">נתקו מהחשמל. שחררו את הבורג, הסירו את לוחית הפנים, הברגה והחלפה, והחזרה והידוק. במדריך (מהדורה אמריקאית, 110–120 וולט) מצוינת נורה של 10 וואט. בדגמים אחרים מצוינת תאורת LED. לכן בדקו את הסוג שלכם לפני שקונים נורה חלופית.</p></div>
+  <div class="cau"><b>בטיחות, בקיצור</b>
+    <ul style="margin:4px 0 0;padding-inline-start:20px">
+      <li>לא משאירים את המכונה לבד כשהיא מחוברת. מנתקים מיד אחרי השימוש ולפני ניקוי.</li>
+      <li>מנתקים גם לפני השחלה, החלפת מחט או רגלית, החלפת סליל וניקוי.</li>
+      <li>לא מנתקים בכבל: אוחזים בתקע.</li>
+      <li>לא מניחים דבר על הדוושה. לא מכניסים חפצים לפתחי האוורור, ומשאירים אותם נקיים מחוטים ואבק.</li>
+      <li>כבל או תקע פגומים, מכונה שנפלה או נרטבה: לשירות מורשה, לא להפעיל.</li>
+      <li>ילדים רק בהשגחה. המכונה אינה צעצוע. לשימוש ביתי בלבד, לא בחוץ.</li>
+      <li>פלטת מחט שגויה עלולה לשבור מחט. רמת הרעש בעבודה רגילה: 75 דציבל.</li>
+    </ul></div>
+</div></section>
+
+<section id="specs"><div class="wrap">
+  <h2>נתונים ומקורות</h2>
+  <p class="sub">מה אפשר לומר בביטחון, ומה תלוי בגרסה.</p>
+  <div class="tblwrap spec"><table>
+    <tr><td>תפרים</td><td>23: 6 שימושיים, 11 קישוטיים, 5 גמישים, ועוד חור כפתור אוטומטי בארבעה שלבים</td></tr>
+    <tr><td>אורך תפר</td><td>0 עד 4 מ״מ (בנוסף לסימון S1 לתפרים הכחולים)</td></tr>
+    <tr><td>רוחב תפר</td><td>0 עד 5 מ״מ</td></tr>
+    <tr><td>מהירות</td><td>עד כ־750 תפרים בדקה (לפי דפי חנויות)</td></tr>
+    <tr><td>מנוע</td><td>70 וואט, חשמלי מכני, 220–240 וולט באירופה</td></tr>
+    <tr><td>סליל תחתון</td><td>Class 15 שקוף של SINGER בלבד</td></tr>
+    <tr><td>רגליות</td><td>3 רגליות הצמדה: כללית, כפתורים, חור כפתור (מחליפים בלי מברג)</td></tr>
+    <tr><td>מתיחה</td><td>0–9</td></tr>
+    <tr><td>הזנה</td><td>מערכת שיני הזנה בארבעה חלקים</td></tr>
+    <tr><td>עוד</td><td>זרוע חופשית, ידית נשיאה, גוזם חוט, כריכת סליל אוטומטית, מנוף רגלית גבוה במיוחד, כמה מצבי מחט</td></tr>
+    <tr><td>אביזרים</td><td>רגלית כללית, רגלית כפתורים, רגלית חור כפתור, חבילת מחטים, סלילים, פלטת רקמה, מברג L, מפרום ומברשת, שני גדלי פקקי סליל חוט, דוושה, כבל, מדריך</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:26px;font-size:21px">איפה המקורות לא מסכימים</h3>
+  <div class="imp"><b>משחילת חוט אוטומטית</b>המדריך הרשמי (מהדורת 2015) ואתר סינגר הבריטי מתארים משחילה אוטומטית בדגם 2263, והפרק ״הכנה לתפירה״ כאן נכתב לפיהם. אתר HobbyCouture כותב ההפך: שדגם 2263 האירופי הוא היחיד בסדרה בלי משחילה למחט. יתכן הבדל בין גרסאות ושווקים. <b style="display:inline">בדיקה פשוטה:</b> חפשו ידית קטנה בצד אזור המחט. אין ידית, אין משחילה, ומשחילים ידנית מהחזית אל הגב.</div>
+  <div class="imp"><b>משקל ומידות</b>החנויות מדווחות על משקל מ־5.25 ועד 10 ק״ג (רוב המקורות מדברים על 6 עד 7.5), והמידות משתנות בין המקורות. אם זה חשוב לכם, שקלו או בדקו את הגרסה שהגיעה אליכם.</div>
+  <div class="imp"><b>מתח ונורה</b>המדריך שלפנינו הוא המהדורה האמריקאית (110–120 וולט, נורה 10 וואט). מקורות אחרים מציינים 220–240 וולט ו־LED. הנתון שקובע הוא המדבקה בגב המכונה שלכם.</div>
+  <div class="note"><b>תפר חור כפתור</b>המכונה הזאת מבצעת חור כפתור <b>בארבעה שלבים</b> (מסובבים את הבורר בין השלבים), ולא בשלב אחד אוטומטי.</div>
+
+  <p class="src" style="margin-top:20px">האתר הזה לא רשמי ואינו קשור לחברת SINGER. סימן SINGER הוא סימן רשום של בעליו.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <b>מקורות</b>
+  <ul>
+    <li>מדריך למשתמש Singer 2263, מהדורת 2015: <a href="https://content.syndigo.com/asset/fd5ab8dc-138a-4b72-91dc-a70f311f114f/original.pdf" target="_blank" rel="noopener">content.syndigo.com (PDF)</a></li>
+    <li>עמוד המוצר הרשמי, בריטניה: <a href="https://www.singerco.co.uk/2263.html" target="_blank" rel="noopener">singerco.co.uk/2263.html</a></li>
+    <li>דף נתוני היצרן, איטליה (חלוקת 6+11+5 תפרים): <a href="http://www.singer.it/assets/files/schede%20tecniche/2263.pdf" target="_blank" rel="noopener">singer.it (PDF)</a></li>
+    <li>לא מצאנו מדריך רשמי בעברית. הפירוש כאן הוא תרגום ועריכה של המדריך באנגלית.</li>
+    <li>מהירות, הספק והעדר משחילה בגרסה האירופית: <a href="https://hobbycouture.com/fr/p/singer-tradition" target="_blank" rel="noopener">hobbycouture.com</a></li>
+    <li>משקל ומידות: <a href="https://www.otto.de/p/singer-naehmaschine-tradition-2263-23-programme-23-stiche-C100831403/" target="_blank" rel="noopener">otto.de</a>, <a href="https://toolstart.de/product/1150102/singer-2263-tradition-nahmaschine-70-watt-750-u-min-4-mm-stichlange-5-mm-stichbreite" target="_blank" rel="noopener">toolstart.de</a>, <a href="https://www.manuals.ca/singer/tradition-2263/manual" target="_blank" rel="noopener">manuals.ca</a></li>
+  </ul>
+</div></footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("s2263_"+k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem("s2263_"+k,JSON.stringify(v))}catch(e){}}};
+
+/* parts */
+const PARTS=[
+ {n:1,he:"מנוף משחילת החוט",en:"Needle threader lever",d:"מפעיל את משחילת החוט האוטומטית (אם קיימת בגרסה שלכם).",g:"needle",x:73,y:123},
+ {n:2,he:"ידית משיכת החוט",en:"Thread take-up lever",d:"החוט עובר דרך העין שלה בכל השחלה. אם הוא לא בעין, המכונה נתקעת.",g:"front",x:110,y:60},
+ {n:3,he:"גוזם חוט",en:"Thread cutter",d:"חותך את קצות החוט בסוף התפירה.",g:"front",x:106,y:152},
+ {n:4,he:"רגלית",en:"Presser foot",d:"לוחצת את הבד על שיני ההזנה ומושכת אותו תחתיה בזמן התפירה.",g:"needle",x:90,y:204},
+ {n:5,he:"פלטת מחט",en:"Needle plate",d:"עם קווי הכוונה שמסייעים לשמור תפר ישר. הקו השני הוא שוליים של ½ אינץ׳ (13 מ״מ), השלישי 5/8 אינץ׳ (16 מ״מ).",g:"needle",x:140,y:200},
+ {n:6,he:"תא אחסון נשלף",en:"Removable storage compartment",d:"מכיל את האביזרים. מושכים אותו שמאלה כדי לחשוף את הזרוע החופשית, לשרוולים, לצווארונים ולקצוות מכנסיים. מחזירים בדחיפה ימינה.",g:"front",x:60,y:218},
+ {n:7,he:"מנוף תפירה לאחור",en:"Reverse sewing lever",d:"הופך את כיוון התפר, למשל לחיזוק תחילת תפר (backstitch).",g:"front",x:372,y:182},
+ {n:8,he:"עצור כריכת הסליל",en:"Bobbin winding stopper",d:"קובע מתי הסליל מלא ומנתק את הכריכה אוטומטית.",g:"front",x:352,y:68},
+ {n:9,he:"חוג רוחב תפר",en:"Stitch width dial",d:"מצר או מרחיב את התפר, ומזיז את המחט ימינה ושמאלה.",g:"front",x:262,y:98},
+ {n:10,he:"חוג אורך תפר",en:"Stitch length dial",d:"מקצר או מאריך את התפר, וגם בוחר את התפרים הגמישים והכחולים (S1).",g:"front",x:312,y:98},
+ {n:11,he:"בורר תפרים",en:"Stitch selector dial",d:"מציג את דגמי התפרים ואת שלבי חור הכפתור.",g:"front",x:190,y:98},
+ {n:12,he:"חוג מתיחת חוט",en:"Thread tension dial",d:"מכוון את המתיחה לפי החוט, הבד והתפר. 3 עד 5 ברוב המקרים.",g:"front",x:78,y:68},
+ {n:13,he:"ציר סליל אופקי",en:"Horizontal spool pin",d:"מחזיק את סליל החוט העליון עם פקק הסליל.",g:"back",x:251,y:34},
+ {n:14,he:"ציר כריכת סליל",en:"Bobbin winding spindle",d:"מחזיק את הסליל התחתון בזמן הכריכה.",g:"back",x:300,y:34},
+ {n:15,he:"חור לציר סליל שני",en:"Hole for second spool pin",d:"לציר נוסף (אופציונלי): סליל בעמידה, או שני סלילים יחד לתפירה במחט כפולה.",g:"back"},
+ {n:16,he:"גלגל יד",en:"Handwheel",d:"מזיז את המחט ואת ידית המשיכה. מסובבים אותו תמיד לכיוונכם.",g:"back",x:428,y:102},
+ {n:17,he:"מתג הפעלה ותאורה",en:"Power and light switch",d:"מדליק את המכונה ואת נורת התפירה יחד. מצב I הוא דלוק.",g:"back"},
+ {n:18,he:"שקע חיבור ראשי",en:"Main plug socket",d:"מחברים אליו את כבל החשמל ואת הדוושה.",g:"back"},
+ {n:19,he:"דיסקית מתיחה לכריכה",en:"Bobbin winding tension disk",d:"מחזיקה את החוט בהידוק בזמן כריכת הסליל, לכריכה חלקה.",g:"back"},
+ {n:20,he:"מוביל חוט עליון",en:"Upper thread guide",d:"החוט העליון עובר בו בדרכו אל המכונה.",g:"front",x:236,y:56},
+ {n:21,he:"לוחית פנים",en:"Face plate",d:"מכסה ומגן על המנגנון הפנימי. מסירים אותה להחלפת הנורה.",g:"front"},
+ {n:22,he:"ידית נשיאה",en:"Handle",d:"להרמה ולהעברה של המכונה.",g:"front",x:190,y:22},
+ {n:23,he:"ידית הרמת רגלית",en:"Presser foot lifter",d:"למעלה בזמן השחלה, למטה בזמן תפירה.",g:"back"},
+ {n:24,he:"דוושה",en:"Foot controller",d:"קובעת את מהירות התפירה לפי הלחיצה. בלעדיה המכונה לא תפעל.",g:"back"},
+ {n:25,he:"כבל חשמל",en:"Power cord",d:"מחבר את המכונה לשקע בקיר.",g:"back"}
+];
+const hots=$("#hots"),info=$("#partInfo"),list=$("#partList");
+const NS="http://www.w3.org/2000/svg";
+PARTS.forEach(p=>{
+  p.el=el("button","part",`<span class="num">${p.n}</span><span><b>${p.he}${p.g==="back"?'<span class="back-badge">בגב</span>':""}</b><small>${p.d}</small></span>`);
+  p.el.onclick=()=>selectPart(p.n,true);
+  list.appendChild(p.el);
+  if(p.x!=null){
+    const g=document.createElementNS(NS,"g");g.setAttribute("class","hot");
+    g.innerHTML=`<circle class="halo" cx="${p.x}" cy="${p.y}" r="11"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="10"/><text x="${p.x}" y="${p.y+4}">${p.n}</text>`;
+    g.addEventListener("click",()=>selectPart(p.n,false));
+    hots.appendChild(g);p.hot=g;
+  }
+});
+function selectPart(n,scroll){
+  const p=PARTS.find(x=>x.n===n);
+  PARTS.forEach(q=>{q.el.classList.toggle("on",q.n===n);if(q.hot)q.hot.classList.toggle("on",q.n===n)});
+  info.innerHTML=`<h3>${p.n}. ${p.he}</h3><div class="en">${p.en}</div><p style="margin:6px 0 0">${p.d}${p.g==="back"?' <i style="color:var(--teal)">(נמצא בגב המכונה)</i>':""}</p>`;
+  if(scroll)info.scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("#partFilter").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  [...$("#partFilter").children].forEach(x=>x.classList.toggle("on",x===b));
+  PARTS.forEach(p=>p.el.style.display=(b.dataset.f==="all"||p.g===b.dataset.f)?"":"none");
+});
+selectPart(11,false);
+
+/* checklists */
+function checklist(host,bar,key,items){
+  const saved=store.get(key,{});
+  const upd=()=>{const n=items.filter((_,i)=>saved[i]).length;bar.style.width=(100*n/items.length)+"%"};
+  items.forEach((t,i)=>{
+    const l=el("label","check",`<input type="checkbox"><span>${t}</span>`);
+    const c=l.querySelector("input");c.checked=!!saved[i];
+    c.onchange=()=>{saved[i]=c.checked;store.set(key,saved);upd()};
+    host.appendChild(l);
+  });
+  upd();
+}
+checklist($("#boxList"),$("#boxBar"),"box",[
+ "<b>רגלית כללית</b> (לתפירה רגילה)","<b>רגלית כפתורים</b> (להצמדת כפתורים)","<b>רגלית חור כפתור</b>","<b>מברג L</b> (להסרת פלטת המחט לניקוי)","<b>מפרום ומברשת</b> (לפרום תפרים ולנקות מוך)","<b>חבילת מחטים</b>","<b>סלילים</b> שקופים Class 15","<b>פלטת רקמה</b> (מכסה את שיני ההזנה, גם להצמדת כפתור)","<b>שני פקקי סליל</b> בגדלים שונים","<b>דוושה וכבל חשמל</b>","<b>מדריך הוראות</b>"
+]);
+checklist($("#ritual"),$("#ritBar"),"rit",[
+ "המכונה <b>מנותקת</b> בזמן שאני מחליפה מחט או רגלית",
+ "רגלית <b>למעלה</b> בזמן השחלה, ו<b>למטה</b> לפני שמתחילים לתפור",
+ "החוט העליון בתוך <b>עין ידית המשיכה</b>",
+ "בית הסליל יושב <b>עד הסוף</b>, לא נוטה לצד",
+ "שני החוטים <b>מתחת לרגלית</b> ומוסטים אחורה",
+ "המחט ישרה, חדשה יחסית, <b>דחופה עד הסוף</b> והבורג מהודק",
+ "רגלית מתאימה, ופלטת הרקמה <b>הוסרה</b> אם לא תופרים כפתור",
+ "מתיחה על 3 עד 5, ואורך התפר לא על 0",
+ "תפר או שניים של ניסיון על פיסת בד מאותו סוג"
+]);
+
+/* ready steps */
+const READY=[
+ {t:"חיבור",b:"חברו את הדוושה ואת כבל החשמל לשקע הראשי שבגב המכונה, ואחר כך לקיר. המכונה עובדת רק כשהדוושה מחוברת. מצב I במתג מדליק גם את האור. ככל שלוחצים חזק יותר על הדוושה המכונה מהירה יותר.",x:`<div class="note"><b>הערה</b>אם התקע שלכם מהסוג שבו אחד הפינים רחב מהשני (נפוץ בארה״ב), הוא נכנס רק בכיוון אחד. אל תשנו אותו.</div>`},
+ {t:"כריכת הסליל התחתון",b:"הניחו את סליל החוט ופקק בגודל מתאים על ציר הסליל. הפקק צריך לכסות את קצה הסליל כדי שהחוט ישתחרר חלק. לסלילים קטנים וצרים, הפקק הקטן.<br>1. החוט נכנס למוביל שבראש המכונה.<br>2. עוטפים אותו היטב סביב דיסקית המתיחה לכריכה.<br>3. מחזיקים את קצה החוט, מניחים את הסליל על הציר ודוחפים אותו ימינה עד שהוא ננעל.<br>4. לוחצים על הדוושה כמה סיבובים ועוצרים. חותכים את קצה החוט קרוב לסליל, וממשיכים לכרוך.<br>5. הסליל מפסיק להתכרך כשהוא מלא. דוחפים אותו שמאלה וחותכים את החוט.",x:`<div class="imp"><b>חשוב</b>רק סלילי SINGER שקופים מסוג Class 15. סלילי מתכת וסלילים אחרים עלולים לגרום להפסקות ולמכונה שלא תפעל.</div>`},
+ {t:"הכנסת הסליל",b:"בצעו את שני הצעדים הראשונים כפי שמופיעים באיור במדריך ועל לוח הבסיס (הוצאת תא האחסון ופתיחת הכיסוי הצירי). אחר כך:<br>1. משכו את תפס בית הסליל והוציאו את בית הסליל.<br>2. החזיקו את בית הסליל ביד, והכניסו את הסליל כך שהחוט יוצא <b>בכיוון השעון</b>.<br>3. העבירו את החוט דרך החריץ הקטן שבצד, ואז מתחת למוביל המתכת, עד שהוא יוצא מאמצע הפתח בתחתית המוביל. יישמע קליק.<br>4. אוחזים בבית הסליל בתפס כשהתפס פונה אליכם, ומכניסים אותו לבית הסליל במכונה כך שהבליטה המתכתית ב־12 בשעון. תרגישו שהוא יושב. משחררים את התפס.",x:`<div class="imp"><b>חשוב</b>אם בית הסליל מרגיש רופף, נוטה לצד או לא נדחף עד הסוף, הוציאו אותו והחזירו עד שהוא יושב היטב. אחרת המכונה לא תתפור.</div>`},
+ {t:"השחלת החוט העליון",b:"1. סובבו את גלגל היד לכיוונכם עד שהמחט וידית המשיכה בגובה המרבי.<br>2. <b>הרימו את הרגלית.</b> בלי זה ההשחלה לא תתבצע נכון.<br>3. הניחו סליל ופקק על הציר.<br>4. העבירו את החוט דרך המוביל שבראש המכונה, והחזיקו אותו בשתי ידיים ומשכו אותו אל מוביל ההתנגדות המקדימה.<br>5. מורידים בערוץ הימני, סביב הפנייה ומעלים בערוץ השמאלי. בראש הערוץ השמאלי <b>מושחלים מאחור לפנים דרך העין של ידית המשיכה</b>. אחר כך יורדים שוב ועוברים במוביל החוט שלפני המחט.<br>6. משחילים את המחט מהחזית לגב, ומושכים כ־15 עד 20 ס״מ (6 עד 8 אינץ׳) מעבר לעין. אפשר להשתמש במשחילה האוטומטית.",x:`<div class="cau"><b>זהירות</b>אם החוט לא נכנס לעין של ידית המשיכה, המכונה תיתקע.</div>`},
+ {t:"משחילת החוט האוטומטית",b:"1. הרימו את המחט לגובה המרבי בסיבוב גלגל היד לכיוונכם.<br>2. הורידו את המנוף עד הסוף, כך שסיכת הוו נכנסת לעין המחט.<br>3. הביאו את החוט סביב המוביל והניחו אותו מתחת לסיכת הוו.<br>4. שחררו את המנוף ואת קצה החוט ביחד. תיווצר לולאה בצד האחורי של עין המחט.<br>5. משכו את הלולאה דרך העין עד שקצה החוט עובר.<br>משכו כ־15 עד 20 ס״מ אחורה כדי שהמחט לא תשתחל מעצמה בהתחלה.",x:`<div class="note"><b>הערה</b>אין לכם מנוף כזה? ראו בפרק ״נתונים ומקורות״: יש גרסאות בלי משחילה. אז משחילים ידנית, כמו בשלב הקודם.</div>`},
+ {t:"הוצאת החוט התחתון",b:"1. סובבו את גלגל היד לכיוונכם, והורידו את המחט ואז הרימו אותה.<br>2. תוך כדי הסיבוב משכו קלות את החוט העליון. הוא יעלה לולאה של החוט התחתון דרך החור בפלטת המחט.<br>3. משכו את הלולאה, והעבירו את שני החוטים מתחת לרגלית אחורה.",x:`<div class="note"><b>הערה</b>אם הלולאה לא עולה, סובבו עוד סיבוב. אם עדיין לא, בדקו שהחוט לא נלכד על ידי תא האחסון או הכיסוי הצירי.</div>`}
+];
+const rs=$("#readySteps");
+READY.forEach(s=>rs.appendChild(el("li","",`<b class="t">${s.t}</b>${s.b}${s.x||""}`)));
+/* only five steps are needed: bobbin winding..., keep title in sync */
+$("#ready .sub").textContent="חמישה שלבים, פעם אחת בהתחלה. אחר כך זה נהיה אוטומטי.";
+
+/* dials */
+function dial(min,max,from,to,color,showPointer){
+  const cx=60,cy=56,R=42;
+  const ang=v=>(-140+280*((v-min)/(max-min)))*Math.PI/180;
+  const pt=(a,r)=>[(cx+r*Math.sin(a)).toFixed(1),(cy-r*Math.cos(a)).toFixed(1)];
+  let ticks="";
+  for(let v=min;v<=max;v++){const a=ang(v),p1=pt(a,R-3),p2=pt(a,R+3),t=pt(a,R-14);ticks+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#6d625a" stroke-width="1.5"/><text x="${t[0]}" y="${+t[1]+3}" font-size="9" text-anchor="middle" fill="#6d625a">${v}</text>`}
+  const s=pt(ang(min),R),e=pt(ang(max),R);
+  let body=`<path d="M${s[0]} ${s[1]} A${R} ${R} 0 1 1 ${e[0]} ${e[1]}" stroke="#e6d9c3" stroke-width="6" fill="none" stroke-linecap="round"/>`+ticks;
+  if(showPointer){
+    if(to-from>0.01){const a=pt(ang(from),R),b=pt(ang(to),R);body+=`<path d="M${a[0]} ${a[1]} A${R} ${R} 0 0 1 ${b[0]} ${b[1]}" stroke="${color}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".45"/>`}
+    const p=pt(ang(from),R-5);body+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="${color}" stroke-width="3.5" stroke-linecap="round"/>`;
+    if(to-from>0.01){const q=pt(ang(to),R-5);body+=`<line x1="${cx}" y1="${cy}" x2="${q[0]}" y2="${q[1]}" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 3"/>`}
+  }
+  return `<svg viewBox="0 0 120 92" aria-hidden="true">${body}<circle cx="${cx}" cy="${cy}" r="5" fill="#2a2320"/></svg>`;
+}
+const TASKS=[
+ {id:"seam",e:"🧵",t:"תפר ישר",sel:"תפר ישר",sym:"—",selNote:"בורר התפרים: תפר ישר, מתחת לחץ הכחול",w:[2.5,2.5],wv:"2–3",wl:"סימון האמצע, בין 2 ל־3",l:[2,2],lv:"2",ll:"2. בבד כבד: 3 או 4",ten:[3,5],tv:"3–5",tl:"הטווח הרגיל",foot:"רגלית כללית",needle:"לפי הבד (ראו ״בדים ומחטים״)",tips:["קצה הבד על קו ההכוונה: הקו השני ½ אינץ׳, השלישי 5/8 אינץ׳.","מתחילים בתפר או שניים קדימה, ואז תפר לאחור (backstitch) לחיזוק."]},
+ {id:"zz",e:"〰️",t:"זיג־זג / גימור קצה",sel:"זיג־זג",sym:"ᴧᴧᴧ",selNote:"בורר התפרים: זיג־זג",w:[4,5],wv:"4–5",wl:"4 עד 5",l:[2,4],lv:"2–4",ll:"2–3 בבד קל, 3–4 בבינוני",ten:[3,5],tv:"3–5",tl:"הטווח הרגיל",foot:"רגלית כללית",needle:"לפי הבד",tips:["תופרים בתוך השוליים, ואז גוזמים את העודף ליד הקצה הגולמי."]},
+ {id:"stretch",e:"👕",t:"בד גמיש",sel:"תפר גמיש (כחול), למשל Overedge",sym:"S1",selNote:"בורר: אחד התפרים הכחולים הגמישים",w:[2,5],wv:"2–5",wl:"2 עד 5 (בדוגמה: 5)",l:null,lv:"S1",ll:"חוג האורך על S1, חובה",ten:[3,5],tv:"3–5",tl:"הטווח הרגיל",foot:"רגלית כללית",needle:"Ball Point (נקודה עגולה), 11/80 או 14/90",tips:["לתפר ישר גמיש, מזיזים את חוג הרוחב ל־0.","אם האורך לא על S1, התפר הכחול לא ייתפר."]},
+ {id:"deco",e:"✨",t:"קישוט",sel:"תפר קישוט, למשל Crescent",sym:"☾",selNote:"בורר: תפר קישוט",w:[2,5],wv:"2–5",wl:"2 עד 5 (בדוגמה: 5)",l:[0.5,3],lv:"0.5–3",ll:"בדוגמה: 1",ten:[2,4],tv:"פחות 1–2",tl:"להוריד ב־1 או 2 מהרגיל",foot:"רגלית כללית",needle:"Regular, 11/80 או 14/90",tips:["מייצב קל מתחת לבד אם הוא מתכווץ או מתקמט."]},
+ {id:"button",e:"🔘",t:"הצמדת כפתור",sel:"תפר ישר ואז זיג־זג",sym:"—",selNote:"מתחילים בתפר ישר, עוברים לזיג־זג, ומסיימים בישר",w:[0,5],wv:"0 / 5",wl:"0 לתפר הישר, 5 לזיג־זג",l:[0,0],lv:"0",ll:"0",ten:[3,5],tv:"3–5",tl:"הטווח הרגיל",foot:"רגלית כפתורים, ופלטת רקמה על פלטת המחט",needle:"לפי הבד",tips:["פלטת הרקמה חייבת להיות מורכבת. אחרי הכפתור מסירים אותה.","מסובבים את גלגל היד ידנית כדי לוודא שהמחט עוברת בשני החורים."]},
+ {id:"hole",e:"🕳️",t:"חור כפתור (4 שלבים)",sel:"סמלי חור הכפתור (אדומים), שלבים 1 עד 4",sym:"1→4",selNote:"בורר: מתקדמים משלב 1 לשלב 4",w:[5,5],wv:"5",wl:"5",l:[0,1],lv:"0–1",ll:"אזור חור הכפתור (בטבלה: 0–1)",ten:[2,4],tv:"פחות 1–2",tl:"להוריד ב־1 או 2",foot:"רגלית חור כפתור",needle:"Regular",tips:["מייצב מתחת לבד תומך בתפרים.","בבד גמיש מחט Ball Point, וחוט עבה או חבל דק שהתפר מכסה."]},
+ {id:"blind",e:"🪡",t:"שוליים סמויים",sel:"תפר שוליים סמויים",sym:"▲",selNote:"את הסמל המדויק בודקים על המכונה ובשרטוט המדריך",w:[5,5],wv:"5",wl:"5",l:[3,3],lv:"3",ll:"3",ten:[2,4],tv:"קצת פחות",tl:"להרפות מעט את המתיחה העליונה",foot:"רגלית כללית",needle:"Regular 11/80 או 14/90. בבד גמיש: Ball Point",tips:["בבד גמיש הרוחב אפשר לכוונן לפי המראה."]},
+ {id:"repair",e:"🩹",t:"תיקון קרע",sel:"תפר מתאים לפי הטבלה במדריך",sym:"≈",selNote:"הסמל המדויק מופיע בטבלת המדריך ועל המכונה",w:[5,5],wv:"5",wl:"5",l:[3,4],lv:"3–4",ll:"3 עד 4, ולקצר בתיקון קרעים",ten:[3,5],tv:"3–5",tl:"הטווח הרגיל",foot:"רגלית כללית",needle:"14/90 בבד בינוני",tips:["במדריך: מקצרים את אורך התפר בתיקון קרעים."]}
+];
+const pills=$("#taskPills"),out=$("#taskOut");
+function showTask(id){
+  const t=TASKS.find(x=>x.id===id);
+  [...pills.children].forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  out.innerHTML=`
+  <div class="selector"><div class="sym">${t.sym}</div><div><b>${t.sel}</b><small>${t.selNote}</small></div></div>
+  <div class="dials">
+    <div class="dial"><div class="lab">אורך</div>${dial(0,4,t.l?t.l[0]:0,t.l?t.l[1]:0,"#c8322b",!!t.l)}<div class="val">${t.lv}</div><div class="hint">${t.ll}</div></div>
+    <div class="dial"><div class="lab">רוחב</div>${dial(0,5,t.w[0],t.w[1],"#1f6f6b",true)}<div class="val">${t.wv}</div><div class="hint">${t.wl}</div></div>
+    <div class="dial"><div class="lab">מתיחה</div>${dial(0,9,t.ten[0],t.ten[1],"#e0a526",true)}<div class="val">${t.tv}</div><div class="hint">${t.tl}</div></div>
+  </div>
+  <dl class="kv"><dt>רגלית</dt><dd>${t.foot}</dd><dt>מחט</dt><dd>${t.needle}</dd></dl>
+  <div class="note" style="margin-top:12px"><b>טיפים</b>${t.tips.map(x=>"• "+x).join("<br>")}</div>
+  <div class="src" style="margin-top:6px">הדיאלים להמחשה בלבד. הערכים לפי המדריך הרשמי. הסימון על המכונה הוא שקובע.</div>`;
+  fixRanges(out);
+}
+TASKS.forEach(t=>{const b=el("button","pill",t.t);b.dataset.id=t.id;b.onclick=()=>showTask(t.id);pills.appendChild(b)});
+showTask("seam");
+
+/* recipes */
+const RECIPES=[
+ {t:"תפר ישר",d:"לתפרים ולתפר קישוט עליון.",s:[
+  "בורר התפרים: תפר ישר, מתחת לחץ הכחול.",
+  "חוג הרוחב מול החץ הכחול, בסימון בין 2 ל־3.",
+  "חוג האורך על 2 (3 עד 4 לבדים כבדים).",
+  "הניחו את הבד מתחת לרגלית הכללית, כשהקצה הימני מיושר מול קו ההכוונה בצד ימין של פלטת המחט.",
+  "הורידו את הרגלית ולחצו על הדוושה. תפרו 2 עד 3 תפרים ואז לאחור (backstitch) לחיזוק."],
+  n:"המחט לא במרכז? זיזו קצת את חוג הרוחב: לכיוון 0 שמאלה, לכיוון 5 ימינה. אל תדחפו ואל תמשכו את הבד, השיניים עושות את זה."},
+ {t:"תפר קישוט",d:"למשל Crescent. אפשר כמעט בכל מקום בפרויקט.",s:[
+  "בורר התפרים: סמל Crescent (או תפר קישוט אחר) מתחת לחץ הכחול.",
+  "חוג הרוחב על 5 (בטווח 2 עד 5).",
+  "חוג האורך על 1 (בטווח 0.5 עד 3).",
+  "הניחו את הבד מתחת לרגלית, הורידו, ותפרו. תפר או שניים קדימה ואז לאחור."],
+  n:"אם הבד מתכווץ, שימו מייצב מתחת. הורדת המתיחה העליונה ב־1 או 2 מספרים עוזרת."},
+ {t:"תפר גמיש (בדי סריג)",d:"התפר נמתח עם הבד. הדגמה: Overedge.",s:[
+  "בורר התפרים: תפר גמיש כחול (בדוגמה Overedge) מתחת לחץ הכחול.",
+  "חוג הרוחב על 5 (בטווח 2 עד 5).",
+  "חוג האורך על S1 (חובה).",
+  "תפרו בתוך השוליים וגזמו את העודף ליד הקצה הגולמי."],
+  n:"לתפר ישר גמיש מזיזים את הרוחב ל־0. מומלץ מחט Ball Point."},
+ {t:"חור כפתור בארבעה שלבים",d:"בורר התפרים מציג את שלבי חור הכפתור באדום.",s:[
+  "החליפו את הרגלית הכללית ברגלית חור הכפתור.",
+  "בורר התפרים: שלב 1 מתחת לחץ הכחול.",
+  "חוג האורך: אזור חור הכפתור מתחת לחץ הכחול. חוג הרוחב: 5.",
+  "הניחו את הבד כך שסימון הרגלית מול תחילת החור, והקו שסימנתם על הבד מול החור שבמרכז הרגלית.",
+  "הורידו את הרגלית, תפרו את שלב 1 עד תחתית החור, וסובבו את גלגל היד לכיוונכם להרמת המחט מהבד.",
+  "בורר: שלב 2. תפרו 4 עד 5 תפרים לרוחב התחתית (חיזוק, bar tack).",
+  "בורר: שלב 3. תפרו את הצד השמאלי כלפי מעלה.",
+  "בורר: שלב 4. 4 עד 5 תפרים לרוחב העליון להשלמת החיזוק."],
+  n:"מייצב מתחת לבד, והורידו את המתיחה ב־1 או 2. בבד גמיש: חוט עבה או חבל דק שנכנס לסיכה שבגב הרגלית, והתפר מכסה אותו."},
+ {t:"הצמדת כפתור",d:"עם רגלית הכפתורים ופלטת הרקמה.",s:[
+  "התקינו את פלטת הרקמה על פלטת המחט, ישר מתחת לרגלית: מיישרים את הזיזים בתחתית שלה מול החורים ודוחפים עד קליק.",
+  "החליפו את הרגלית הכללית ברגלית הכפתורים.",
+  "אורך 0, רוחב 0, בורר: תפר ישר.",
+  "הניחו את הכפתור על הבד, מול חזית הרגלית כך ששני החורים בולטים לפניה. סובבו את גלגל היד לכיוונכם כדי לוודא שהמחט עוברת בחור השמאלי. תפרו 3 עד 4 תפרי חיזוק והרימו את המחט.",
+  "בורר: זיג־זג, רוחב 5. סובבו ידנית לוודא שהמחט עוברת בשני החורים, ואם צריך כווננו את הרוחב. תפרו 10 עד 12 תפרים.",
+  "בורר: תפר ישר, רוחב 0. תפרו 3 עד 4 תפרים לנעילה."],
+  n:"אחרי הצמדת הכפתור, הסירו את פלטת הרקמה. אם הבד לא מתקדם בתפירה הרגילה, כנראה שהיא עדיין מותקנת."}
+];
+const rl=$("#recipeList");
+RECIPES.forEach((r,i)=>{
+  const d=el("details","tr");if(i===0)d.open=true;
+  d.innerHTML=`<summary>${r.t}</summary><div class="in"><p style="margin:0 0 6px;color:var(--muted)">${r.d}</p><ol style="padding-inline-start:20px;margin:6px 0">${r.s.map(x=>"<li style='margin:6px 0'>"+x+"</li>").join("")}</ol><div class="note"><b>הערה</b>${r.n}</div></div>`;
+  rl.appendChild(d);
+});
+
+/* fabric table */
+const FAB={
+ light:[["תפרים","ישר","Regular 11/80","סימון האמצע","2",""],["גימור קצה","זיג־זג","Regular 11/80","4","2–3","לתפור בתוך השוליים ולגזום"],["גומי","לפי הטבלה","Regular 11/80","5","3",""],["שוליים סמויים","שוליים סמויים","Regular 11/80","5","3","להרפות מעט את המתיחה"],["שוליים ״קונכייה״","קונכייה","Regular 11/80","5","3–4","הכי טוב בסריג קל כמו טריקו"],["שוליים סמויים בגמיש","גמיש","Ball Point 11/80","5","3–4","אפשר לכוונן רוחב"],["תפרים בסריג","גמיש","Ball Point 11/80","5","S1","לתפור בתוך השוליים ולגזום"],["קישוט קצוות","קישוט","Regular 11/80","5","1","מייצב קל מתחת"],["חיבור תחרה","קישוט","Regular 11/80","5","3–4",""],["חור כפתור","חור כפתור","Regular 11/80","5","0–1","מייצב מתחת לבד"]],
+ medium:[["תפרים","ישר","Regular 14/90","סימון האמצע","2",""],["גימור קצה","זיג־זג","Regular 14/90","5","3–4","לתפור בתוך השוליים ולגזום"],["גומי / תיקון קרעים","לפי הטבלה","Regular 14/90","5","3–4","לתיקון קרעים לקצר את האורך"],["שוליים סמויים","שוליים סמויים","Regular 14/90","5","3","להרפות מעט את המתיחה"],["שוליים ״קונכייה״","קונכייה","Regular 14/90","5","3–4","הכי טוב בבדים גמישים בינוניים"],["שוליים סמויים בגמיש","גמיש","Ball Point 14/90","5","3–4",""],["תפרים בסריג","גמיש","Ball Point 14/90","5","S1","לתפור בתוך השוליים ולגזום"],["קישוט קצוות","קישוט","Regular 14/90","5","1","מייצב קל מתחת"],["קישוט","קישוט","Regular 14/90","5","S1 / 0.5–1 / 1–4 / 2–3","לפי התפר"],["חור כפתור","חור כפתור","Regular","5","0–1","בבד גמיש להחליף ל־Ball Point"]],
+ heavy:[["תפרים","ישר","Regular 16/100","סימון האמצע","3–4",""],["גימור קצה","זיג־זג","Regular 16/100","5","3–4","לתפור בתוך השוליים ולגזום"],["תיקון קרעים","לפי הטבלה","Regular 16/100","5","3–4","לקצר את האורך"],["תפרים בגמיש","גמיש","Ball Point 16/100","5","S1","לפי הטבלה במדריך"]]
+};
+function fab(w){
+  $("#fabHost").innerHTML=FAB[w].map(r=>`<div class="frow"><div class="ft">${r[0]}</div><div class="fchips"><span><i>תפר</i>${r[1]}</span><span><i>מחט</i><bdi dir="ltr">${r[2]}</bdi></span><span><i>רוחב</i>${r[3]}</span><span><i>אורך</i>${r[4]}</span></div>${r[5]?`<div class="ftip">${r[5]}</div>`:""}</div>`).join("");
+  [...$("#fabSeg").children].forEach(b=>b.classList.toggle("on",b.dataset.w===w));
+  fixRanges($("#fabHost"));
+}
+$("#fabSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)fab(b.dataset.w)});
+fab("light");
+
+/* troubleshooting */
+const FIX=[
+ {t:"לולאות חוט בצד התחתון של הבד",k:"לולאות תחתון חוט עליון",c:[["החוט העליון לא מושחל נכון","הוא לא ישב במנגנון המתיחה ולא עבר דרך ידית המשיכה. הוציאו את החוט, הרימו את הרגלית והשחילו מחדש. ערכו את מבחן ההתנגדות שבתחתית הרשימה."]]},
+ {t:"החוט התחתון נראה למעלה",k:"חוט תחתון נראה למעלה מתיחה",c:[["מתיחה עליונה חזקה מדי","הורידו את המספר בחוג המתיחה."],["נתיב החוט חסום","בדקו שהחוט העליון זורם חופשי."],["הסליל התחתון לא יושב נכון בבית הסליל","השחילו מחדש את הסליל."]]},
+ {t:"החוט העליון נקרע",k:"חוט עליון נקרע קורע",c:[["נתיב החוט חסום","בדקו אם החוט נתפס בסליל (נקודות מחוספסות) או מאחורי ציר הסליל או הפקק."],["השחלה לא נכונה","הוציאו את החוט, הרימו את הרגלית ואת ידית המשיכה לגובה המרבי, והשחילו מחדש."]]},
+ {t:"החוט מתפרק או משתפשף",k:"חוט מתפרק משתפשף מחט",c:[["מחט בלויה, ישנה או לא מתאימה לעובי החוט","זה נראה כאילו המכונה משפשפת את החוט, אבל לרוב זו המחט. החליפו למחט חדשה בגודל מתאים."]]},
+ {t:"החוט מתאסף בתחילת התפירה",k:"חוט מתאסף מתקבץ התחלה",c:[["החוטים לא מתחת לרגלית","ודאו ששני החוטים מתחת לרגלית ומוסטים אחורה לפני ההתחלה."],["התחלתם לתפור בלי בד","הניחו בד מתחת לרגלית, ודאו שהמחט יורדת לתוכו, והחזיקו קלות את החוטים בהתחלה."]]},
+ {t:"דילוג תפרים",k:"דילוג מדלגת תפרים",c:[["מחט שהוכנסה לא נכון","הכניסו אותה עד הסוף למעלה והדקו את הבורג."],["מחט לא מתאימה לבד","התאימו סוג וגודל (ראו ״בדים ומחטים״)."],["מחט עקומה, קהה או פגומה","זרקו והחליפו."]]},
+ {t:"הסליל לא נכרך טוב",k:"סליל כריכה נכרך",c:[["החוט כרוך חופשי","כרכו מחדש, כשהחוט צמוד בדיסקית המתיחה."],["ציר הכריכה לא מחובר עד הסוף","ודאו שהוא מחובר לפני שמתחילים."],["לא החזקתם את קצה החוט בהתחלה","החזיקו אותו חזק, תנו לכמה סיבובים להתחיל, ואז חתכו."]]},
+ {t:"החוט התחתון נקרע",k:"חוט תחתון נקרע",c:[["סליל שהושחל לא נכון","בדקו שהוא יושב נכון בבית הסליל."],["סליל מלא מדי או לא אחיד","החוט לא הוכנס נכון לדיסקית הכריכה."],["מוך או לכלוך בבית הסליל","נקו אותו."],["סלילים לא מתאימים","רק סלילי SINGER מסוג Class 15."]]},
+ {t:"המחט נשברת",k:"מחט נשברת שבורה",c:[["מחט עקומה, קהה או פגומה","החליפו."],["גודל מחט לא מתאים לבד","התאימו."],["המכונה לא הושחלה נכון","השחילו הכול מחדש."],["דוחפים או מושכים את הבד","תנו לשיני ההזנה למשוך אותו."]]},
+ {t:"תפרים מעוותים",k:"תפרים מעוותים עקומים",c:[["דוחפים או מושכים את הבד","שחררו ותנו למכונה להזין."],["אורך תפר שגוי","בדקו את הגדרות האורך והרוחב."],["בד לא מיוצב","שימו מייצב מתחת."]]},
+ {t:"הבד מתקמט",k:"בד מתקמט מתכווץ",c:[["מתיחה עליונה חזקה","הורידו."],["אורך תפר קצר מדי","הגדילו."],["סוג מחט שגוי לבד","החליפו."],["מחט גדולה מדי","עברו לגודל קטן."]]},
+ {t:"הבד ״מנהור״ מתחת לתפרים",k:"מנהור תעלה בד רכס",c:[["בד שלא מיוצב לצפיפות התפר","הוסיפו מייצב מתחת כדי שהתפרים לא ייצרו רכס מקומט."]]},
+ {t:"המכונה לא מזינה את הבד",k:"לא מזינה לא מקדמת בד תקוע",c:[["לא הורדתם את הרגלית אחרי ההשחלה","הורידו לפני שמתחילים, ואל תדחפו או תמשכו."],["פלטת הרקמה מכסה את שיני ההזנה","הסירו אותה."],["אורך התפר על 0","הגדילו."]]},
+ {t:"משחילת החוט לא עובדת",k:"משחילה משחיל חוט",c:[["המחט לא בגובה המרבי","סובבו את גלגל היד לכיוונכם."],["המחט לא מוכנסת נכון","הכניסו עד הסוף."],["המחט עקומה","החליפו."],["סיכת הוו פגומה","צריך להחליף את המשחילה: שירות סינגר מורשה."]]},
+ {t:"רעש חזק בתפירה",k:"רעש חזק קול",c:[["החוט לא בידית המשיכה","השחילו מחדש, כשידית המשיכה בגובה המרבי כדי שהחוט ייכנס לעין."],["נתיב החוט חסום","בדקו שהחוט לא נתפס בסליל או מאחורי הפקק."]]},
+ {t:"המכונה לא פועלת",k:"לא פועלת לא רצה לא תופרת",c:[["ציר כריכת הסליל מחובר","נתקו אותו."],["כבל או דוושה לא מחוברים","ודאו שהם יושבים היטב במכונה ובשקע. בלי דוושה מחוברת המכונה לא תפעל."],["סלילים לא מתאימים","רק סלילי SINGER כמו אלה שבקופסה."]]}
+];
+const fl=$("#fixList");
+FIX.forEach(f=>{
+  const d=el("details","tr");d.dataset.k=(f.t+" "+f.k+" "+f.c.map(x=>x.join(" ")).join(" "));
+  d.innerHTML=`<summary>${f.t}</summary><div class="in">${f.c.map(c=>`<div class="cause"><b>סיבה: ${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div>`;
+  fl.appendChild(d);
+});
+$("#fixSearch").addEventListener("input",e=>{
+  const q=e.target.value.trim();let n=0;
+  fl.querySelectorAll("details").forEach(d=>{const ok=!q||d.dataset.k.includes(q);d.style.display=ok?"":"none";if(ok)n++;d.open=!!q&&ok&&n===1});
+  $("#fixEmpty").style.display=n?"none":"block";
+});
+
+/* keep numeric ranges left-to-right inside Hebrew text */
+function fixRanges(root){
+  const re=/\d+(?:\.\d+)?(?:\s?[–\/]\s?\d+(?:\.\d+)?)+(?:\s?[–]\s?S1)?|S1\s?\/\s?[\d.]+(?:[–][\d.]+)?/g;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("svg,.ltr"))return NodeFilter.FILTER_REJECT;re.lastIndex=0;return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const f=document.createDocumentFragment();let last=0,t=n.nodeValue;t.replace(re,(m,off)=>{f.append(t.slice(last,off));const sp=document.createElement("span");sp.className="ltr";sp.textContent=m;f.append(sp);last=off+m.length;return m});f.append(t.slice(last));n.replaceWith(f)});
+}
+fixRanges(document.body);
+/* nav highlight */
+const links=[...document.querySelectorAll("#nav a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+function spy(){
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  links.forEach((a,i)=>a.classList.toggle("on",i===cur));
+}
+let tick=false;addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{spy();tick=false})}},{passive:true});spy();
+</script>
+</body>
+</html>
