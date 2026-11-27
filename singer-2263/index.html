@@ -54,8 +54,9 @@ section>.wrap>h2::before{content:"";display:inline-block;width:34px;height:0;bor
 .machine svg{width:100%;height:auto;display:block}
 .hot{cursor:pointer}
 .hot circle.dot{fill:var(--red);stroke:#fff;stroke-width:2;transition:.15s}
+.hot.on line{stroke-width:3;stroke-opacity:1}
 .hot text{fill:#fff;font-size:11px;font-weight:800;text-anchor:middle;pointer-events:none}
-.hot.on circle.dot{fill:var(--ink);r:12}
+.hot.on circle.dot{fill:var(--ink)}
 .hot circle.halo{fill:var(--red);opacity:.2;animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{50%{transform:scale(1.5);opacity:0}}
 #partInfo{margin-top:10px;background:var(--cream);border-radius:14px;padding:12px 15px;min-height:96px}
@@ -148,7 +149,7 @@ footer li{margin:5px 0;word-break:break-word}
     <div class="chip"><b>23</b><span>תפרים מובנים</span></div>
     <div class="chip"><b>4</b><span>שלבים לחור כפתור</span></div>
     <div class="chip"><b>4 / 5</b><span>מ״מ אורך / רוחב תפר מרבי</span></div>
-    <div class="chip"><b>70W</b><span>הספק המנוע</span></div>
+    <div class="chip"><b>70W</b><span>הספק מנוע, גרסה אירופית</span></div>
     <div class="chip"><b>3–5</b><span>מתיחה רגילה (מתוך 9)</span></div>
     <div class="chip"><b>Class 15</b><span>סוג הסליל התחתון</span></div>
   </div>
@@ -157,38 +158,51 @@ footer li{margin:5px 0;word-break:break-word}
 
 <section id="parts"><div class="wrap">
   <h2>החלקים</h2>
-  <p class="sub">לחצו על מספר באיור, או על שורה ברשימה. חלק מהחלקים נמצאים בגב המכונה, והם מסומנים בהתאם.</p>
+  <p class="sub">לחצו על מספר באיור, או על שורה ברשימה. בחרו מבט חזית או גב. המספור כמו במדריך.</p>
+  <div class="seg" id="viewSeg"><button class="on" data-v="front">מבט חזית (חלקים 1 עד 12)</button><button data-v="back">מבט גב (חלקים 13 עד 25)</button></div>
   <div class="machine">
-    <svg viewBox="0 0 450 270" id="mach" role="img" aria-label="איור סכמתי של המכונה, מבט מלפנים">
-      <rect x="14" y="196" width="400" height="44" rx="16" fill="#efe2c7" stroke="#cdb98f" stroke-width="2"/>
-      <rect x="26" y="206" width="190" height="24" rx="8" fill="#e2d1ad" stroke="#cdb98f"/>
-      <text x="121" y="223" text-anchor="middle" font-size="11" fill="#7a6a4a">תא אחסון · זרוע חופשית</text>
-      <rect x="340" y="62" width="74" height="140" rx="12" fill="#fffdf8" stroke="#cdb98f" stroke-width="2"/>
-      <rect x="34" y="40" width="380" height="104" rx="34" fill="#fffdf8" stroke="#cdb98f" stroke-width="2"/>
-      <rect x="34" y="40" width="82" height="150" rx="22" fill="#fff" stroke="#cdb98f" stroke-width="2"/>
-      <ellipse cx="428" cy="102" rx="12" ry="34" fill="#e8dcc2" stroke="#cdb98f" stroke-width="2"/>
-      <rect x="236" y="24" width="30" height="16" rx="3" fill="#c8322b"/>
-      <line x1="251" y1="40" x2="251" y2="44" stroke="#9d2420" stroke-width="3"/>
-      <path d="M150 42 Q190 8 230 42" fill="none" stroke="#cdb98f" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="190" cy="98" r="26" fill="#2a2320"/><circle cx="190" cy="98" r="19" fill="#3d332f" stroke="#e0a526" stroke-dasharray="3 4"/>
-      <circle cx="262" cy="98" r="17" fill="#2a2320"/><circle cx="262" cy="98" r="10" fill="#3d332f"/>
-      <circle cx="312" cy="98" r="17" fill="#2a2320"/><circle cx="312" cy="98" r="10" fill="#3d332f"/>
-      <circle cx="78" cy="68" r="11" fill="#2a2320"/>
-      <rect x="66" y="108" width="14" height="30" rx="4" fill="#c8322b"/>
-      <line x1="90" y1="120" x2="90" y2="186" stroke="#8a8a8a" stroke-width="3"/>
-      <path d="M78 186 h30 l6 8 h-42z" fill="#d8d0c0" stroke="#9d9484"/>
-      <rect x="100" y="146" width="12" height="10" rx="2" fill="#6d625a"/>
-      <rect x="352" y="160" width="40" height="10" rx="5" fill="#6d625a"/>
-      <circle cx="352" cy="68" r="9" fill="#e8dcc2" stroke="#cdb98f"/>
-      <g id="hots"></g>
+    <svg viewBox="0 0 460 300" id="mach-front" role="img" aria-label="איור סכמתי של חזית המכונה עם חלקים 1 עד 12">
+      <rect x="110" y="205" width="260" height="58" rx="16" fill="#efe2c7" stroke="#cdb98f" stroke-width="2"/>
+      <rect x="124" y="222" width="150" height="28" rx="8" fill="#e2d1ad" stroke="#cdb98f"/>
+      <rect x="130" y="60" width="240" height="125" rx="34" fill="#fffdf8" stroke="#cdb98f" stroke-width="2"/>
+      <rect x="130" y="60" width="70" height="150" rx="22" fill="#fff" stroke="#cdb98f" stroke-width="2"/>
+      <circle cx="320" cy="108" r="20" fill="#2a2320"/><circle cx="320" cy="108" r="13" fill="#3d332f"/>
+      <circle cx="320" cy="165" r="25" fill="#2a2320"/><circle cx="320" cy="165" r="17" fill="#3d332f" stroke="#e0a526" stroke-dasharray="3 4"/>
+      <rect x="262" y="66" width="26" height="8" rx="4" fill="#6d625a"/>
+      <rect x="340" y="56" width="14" height="10" rx="3" fill="#6d625a"/>
+      <rect x="230" y="120" width="12" height="26" rx="4" fill="#c8322b"/>
+      <circle cx="205" cy="60" r="7" fill="#2a2320"/>
+      <rect x="127" y="146" width="8" height="14" rx="3" fill="#6d625a"/>
+      <line x1="172" y1="150" x2="172" y2="200" stroke="#8a8a8a" stroke-width="3"/>
+      <rect x="168" y="148" width="14" height="10" rx="2" fill="#c8322b"/>
+      <path d="M158 200 h30 l6 8 h-42z" fill="#d8d0c0" stroke="#9d9484"/>
+      <rect x="150" y="214" width="62" height="8" rx="3" fill="#cdb98f"/>
+      <g id="hots-front"></g>
     </svg>
-    <div id="partInfo"><h3>בחרו חלק</h3><p style="margin:4px 0 0;color:var(--muted)">הסבר קצר על כל חלק יופיע כאן.</p></div>
+    <svg viewBox="0 0 460 300" id="mach-back" role="img" aria-label="איור סכמתי של גב המכונה עם חלקים 13 עד 25" style="display:none">
+      <rect x="100" y="205" width="270" height="40" rx="14" fill="#efe2c7" stroke="#cdb98f" stroke-width="2"/>
+      <rect x="100" y="60" width="270" height="125" rx="34" fill="#fffdf8" stroke="#cdb98f" stroke-width="2"/>
+      <rect x="300" y="60" width="75" height="150" rx="22" fill="#fff" stroke="#cdb98f" stroke-width="2"/>
+      <path d="M190 62 Q245 38 300 62" fill="none" stroke="#cdb98f" stroke-width="8" stroke-linecap="round"/>
+      <rect x="205" y="54" width="20" height="8" rx="3" fill="#6d625a"/>
+      <rect x="126" y="42" width="8" height="20" rx="3" fill="#6d625a"/>
+      <circle cx="150" cy="72" r="4" fill="#2a2320"/>
+      <circle cx="112" cy="135" r="28" fill="#2a2320"/><circle cx="112" cy="135" r="19" fill="#3d332f"/>
+      <rect x="128" y="206" width="14" height="14" rx="2" fill="#2a2320"/>
+      <rect x="126" y="228" width="22" height="16" rx="3" fill="#2a2320"/>
+      <circle cx="328" cy="60" r="6" fill="#e0a526"/><circle cx="338" cy="70" r="4" fill="#2a2320"/>
+      <rect x="338" y="148" width="14" height="6" rx="3" fill="#c8322b"/>
+      <rect x="260" y="250" width="80" height="34" rx="8" fill="#d8d0c0" stroke="#9d9484" stroke-width="2"/>
+      <path d="M340 268 C 370 262, 380 275, 405 262" fill="none" stroke="#2a2320" stroke-width="3"/>
+      <g id="hots-back"></g>
+    </svg>
   </div>
+  <div id="partInfo"><h3>בחרו חלק</h3><p style="margin:4px 0 0;color:var(--muted)">הסבר קצר על כל חלק יופיע כאן.</p></div>
   <div class="seg" id="partFilter">
-    <button class="on" data-f="all">הכול</button><button data-f="front">חזית</button><button data-f="back">גב המכונה</button><button data-f="needle">אזור המחט</button>
+    <button class="on" data-f="all">הכול</button><button data-f="front">חזית</button><button data-f="back">גב המכונה</button>
   </div>
   <div class="parts" id="partList"></div>
-  <div class="note"><b>הערה</b>האיור הוא סכמה להמחשה בלבד, לא שרטוט מדויק. מיקום החלקים האמיתי מופיע בשרטוטים שבמדריך ועל המכונה עצמה.</div>
+  <div class="note"><b>הערה</b>האיורים הם סכמה שציירנו, לא תצלום ולא שרטוט היצרן. חלוקת החלקים לחזית ולגב והמספור זהים למדריך (חזית 1 עד 12, גב 13 עד 25), והמספרים מסודרים בשוליים עם קו אל החלק כדי שלא יסתירו זה את זה. את הצורה המדויקת תראו על המכונה ובעמודים 5 ו־6 של המדריך.</div>
 
   <h3 style="margin-top:28px;font-size:23px">מה בקופסה</h3>
   <p class="sub">הרשימה לפי המדריך הרשמי. סמנו ככל שאתם מוצאים, זה נשמר בטלפון שלכם.</p>
@@ -199,7 +213,7 @@ footer li{margin:5px 0;word-break:break-word}
 
 <section id="ready"><div class="wrap">
   <h2>הכנה לתפירה</h2>
-  <p class="sub">חמישה שלבים, פעם אחת בהתחלה. אחר כך זה נהיה אוטומטי.</p>
+  <p class="sub">חמישה שלבים, פעם אחת בהתחלה (לפי עמודים 10 עד 15 במדריך). אחר כך זה נהיה אוטומטי.</p>
   <ol class="steps" id="readySteps"></ol>
 
   <div class="stage">
@@ -269,7 +283,7 @@ footer li{margin:5px 0;word-break:break-word}
       <li>הכניסו את החדשה <b>עד הסוף למעלה</b>.</li>
       <li>הדקו את הבורג בסיבוב לכיוון הגב.</li>
     </ol></div>
-  <div class="card stitch"><b>ניקוי ושמן: אחת לשבוע בשימוש יומיומי</b>
+  <div class="card stitch"><b>ניקוי ושמן: אחת לשבוע בשימוש יומיומי</b><p style="margin:6px 0 0;color:var(--muted)">לפי המדריך האמריקאי. דף של חנות ישראלית אחת כותב שאין צורך בשמן, אבל הוא לא עקבי ולא נשען על מדריך, ולכן לא אימצנו אותו. אם יש לכם מדריך מקומי שאומר אחרת, הוא קובע.</p>
     <ol style="margin:8px 0 0;padding-inline-start:20px">
       <li><b>נתקו את התקע</b> מהשקע.</li>
       <li>פתחו את הכיסוי הצירי שבחזית, ושחררו את ברגי פלטת המחט במברג ה־L. הסירו את הפלטה.</li>
@@ -298,22 +312,24 @@ footer li{margin:5px 0;word-break:break-word}
   <p class="sub">מה אפשר לומר בביטחון, ומה תלוי בגרסה.</p>
   <div class="tblwrap spec"><table>
     <tr><td>תפרים</td><td>23: 6 שימושיים, 11 קישוטיים, 5 גמישים, ועוד חור כפתור אוטומטי בארבעה שלבים</td></tr>
-    <tr><td>אורך תפר</td><td>0 עד 4 מ״מ (בנוסף לסימון S1 לתפרים הכחולים)</td></tr>
-    <tr><td>רוחב תפר</td><td>0 עד 5 מ״מ</td></tr>
+    <tr><td>אורך תפר</td><td>0 עד 4 מ״מ לפי המדריך (בנוסף לסימון S1). חנויות בישראל וגרמניה כותבות 4.2 מ״מ, כנראה עיגול.</td></tr>
+    <tr><td>רוחב תפר</td><td>0 עד 5 מ״מ לפי המדריך. חנויות כותבות 4.5 מ״מ.</td></tr>
     <tr><td>מהירות</td><td>עד כ־750 תפרים בדקה (לפי דפי חנויות)</td></tr>
-    <tr><td>מנוע</td><td>70 וואט, חשמלי מכני, 220–240 וולט באירופה</td></tr>
+    <tr><td>מנוע ומתח</td><td>מדריך אמריקאי: 110–120 וולט. אירופה: 70 וואט, 220–240 וולט. חנויות בישראל: 220 וולט. הנתון הקובע הוא המדבקה על המכונה שלכם.</td></tr>
     <tr><td>סליל תחתון</td><td>Class 15 שקוף של SINGER בלבד</td></tr>
     <tr><td>רגליות</td><td>3 רגליות הצמדה: כללית, כפתורים, חור כפתור (מחליפים בלי מברג)</td></tr>
     <tr><td>מתיחה</td><td>0–9</td></tr>
     <tr><td>הזנה</td><td>מערכת שיני הזנה בארבעה חלקים</td></tr>
     <tr><td>עוד</td><td>זרוע חופשית, ידית נשיאה, גוזם חוט, כריכת סליל אוטומטית, מנוף רגלית גבוה במיוחד, כמה מצבי מחט</td></tr>
-    <tr><td>אביזרים</td><td>רגלית כללית, רגלית כפתורים, רגלית חור כפתור, חבילת מחטים, סלילים, פלטת רקמה, מברג L, מפרום ומברשת, שני גדלי פקקי סליל חוט, דוושה, כבל, מדריך</td></tr>
+    <tr><td>אביזרים לפי המדריך</td><td>רגלית כללית, רגלית כפתורים, רגלית חור כפתור, חבילת מחטים, סלילים, פלטת רקמה, מברג L, מפרום ומברשת, שני גדלי פקקי סליל חוט, דוושה, כבל, מדריך</td></tr>
+    <tr><td>אביזרים לפי חנויות בישראל</td><td>אותה רשימה, ובנוסף רגלית רוכסן וכיסוי למכונה. לא ודאי שכל חנות מספקת אותם, בדקו בהזמנה.</td></tr>
+    <tr><td>משקל</td><td>כ־7 ק״ג לפי חנויות בישראל (38 ס״מ אורך, 22 ס״מ גובה)</td></tr>
   </table></div>
 
   <h3 style="margin-top:26px;font-size:21px">איפה המקורות לא מסכימים</h3>
-  <div class="imp"><b>משחילת חוט אוטומטית</b>המדריך הרשמי (מהדורת 2015) ואתר סינגר הבריטי מתארים משחילה אוטומטית בדגם 2263, והפרק ״הכנה לתפירה״ כאן נכתב לפיהם. אתר HobbyCouture כותב ההפך: שדגם 2263 האירופי הוא היחיד בסדרה בלי משחילה למחט. יתכן הבדל בין גרסאות ושווקים. <b style="display:inline">בדיקה פשוטה:</b> חפשו ידית קטנה בצד אזור המחט. אין ידית, אין משחילה, ומשחילים ידנית מהחזית אל הגב.</div>
+  <div class="imp"><b>משחילת חוט אוטומטית: מה בטוח ומה לא</b>בטוח: המדריך האנגלי (2015) ואתר סינגר הבריטי מתארים משחילה אוטומטית, וחנויות בישראל (מרקוביץ׳, שכותבת שהיא יבואן רשמי, וכן באג) כותבות "משחיל חוט מובנה" או "השחלת חוט: אוטומטי". לא בטוח: לא ראינו תצלום או בדיקה של היחידה הנמכרת בישראל, ואתר HobbyCouture כותב שבגרסה האירופית אין משחילה. לכן אי אפשר להבטיח זאת מראש. בדקו בתמונות המוצר או בחנות לפני קנייה. בדיקה פשוטה על המכונה: ידית קטנה ליד אזור המחט. אין ידית, אין משחילה.</div>
   <div class="imp"><b>משקל ומידות</b>החנויות מדווחות על משקל מ־5.25 ועד 10 ק״ג (רוב המקורות מדברים על 6 עד 7.5), והמידות משתנות בין המקורות. אם זה חשוב לכם, שקלו או בדקו את הגרסה שהגיעה אליכם.</div>
-  <div class="imp"><b>מתח ונורה</b>המדריך שלפנינו הוא המהדורה האמריקאית (110–120 וולט, נורה 10 וואט). מקורות אחרים מציינים 220–240 וולט ו־LED. הנתון שקובע הוא המדבקה בגב המכונה שלכם.</div>
+  <div class="imp"><b>מתח ונורה</b>בישראל המתח 220 וולט, והחנויות מציינות 220 וולט. המדריך שלפנינו הוא המהדורה האמריקאית (110–120 וולט, נורה 10 וואט). מקורות אחרים מציינים 220–240 וולט ו־LED. הנתון שקובע הוא המדבקה בגב המכונה שלכם.</div>
   <div class="note"><b>תפר חור כפתור</b>המכונה הזאת מבצעת חור כפתור <b>בארבעה שלבים</b> (מסובבים את הבורר בין השלבים), ולא בשלב אחד אוטומטי.</div>
 
   <p class="src" style="margin-top:20px">האתר הזה לא רשמי ואינו קשור לחברת SINGER. סימן SINGER הוא סימן רשום של בעליו.</p>
@@ -325,6 +341,7 @@ footer li{margin:5px 0;word-break:break-word}
     <li>מדריך למשתמש Singer 2263, מהדורת 2015: <a href="https://content.syndigo.com/asset/fd5ab8dc-138a-4b72-91dc-a70f311f114f/original.pdf" target="_blank" rel="noopener">content.syndigo.com (PDF)</a></li>
     <li>עמוד המוצר הרשמי, בריטניה: <a href="https://www.singerco.co.uk/2263.html" target="_blank" rel="noopener">singerco.co.uk/2263.html</a></li>
     <li>דף נתוני היצרן, איטליה (חלוקת 6+11+5 תפרים): <a href="http://www.singer.it/assets/files/schede%20tecniche/2263.pdf" target="_blank" rel="noopener">singer.it (PDF)</a></li>
+    <li>דפי חנויות בישראל (משחילה, 220 וולט, אביזרים, משקל; לא נבדקה יחידה פיזית): <a href="https://www.markovitch.co.il/product/%D7%9E%D7%9B%D7%95%D7%A0%D7%AA-%D7%AA%D7%A4%D7%99%D7%A8%D7%94-%D7%96%D7%99%D7%A0%D7%92%D7%A8-2263-singer/" target="_blank" rel="noopener">markovitch.co.il</a>, <a href="https://www.bug.co.il/%D7%9E%D7%9B%D7%95%D7%A0%D7%AA-%D7%AA%D7%A4%D7%99%D7%A8%D7%94-singer-999226322" target="_blank" rel="noopener">bug.co.il</a></li>
     <li>לא מצאנו מדריך רשמי בעברית. הפירוש כאן הוא תרגום ועריכה של המדריך באנגלית.</li>
     <li>מהירות, הספק והעדר משחילה בגרסה האירופית: <a href="https://hobbycouture.com/fr/p/singer-tradition" target="_blank" rel="noopener">hobbycouture.com</a></li>
     <li>משקל ומידות: <a href="https://www.otto.de/p/singer-naehmaschine-tradition-2263-23-programme-23-stiche-C100831403/" target="_blank" rel="noopener">otto.de</a>, <a href="https://toolstart.de/product/1150102/singer-2263-tradition-nahmaschine-70-watt-750-u-min-4-mm-stichlange-5-mm-stichbreite" target="_blank" rel="noopener">toolstart.de</a>, <a href="https://www.manuals.ca/singer/tradition-2263/manual" target="_blank" rel="noopener">manuals.ca</a></li>
@@ -339,47 +356,50 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("s2263_"+k));r
 
 /* parts */
 const PARTS=[
- {n:1,he:"מנוף משחילת החוט",en:"Needle threader lever",d:"מפעיל את משחילת החוט האוטומטית (אם קיימת בגרסה שלכם).",g:"needle",x:73,y:123},
- {n:2,he:"ידית משיכת החוט",en:"Thread take-up lever",d:"החוט עובר דרך העין שלה בכל השחלה. אם הוא לא בעין, המכונה נתקעת.",g:"front",x:110,y:60},
- {n:3,he:"גוזם חוט",en:"Thread cutter",d:"חותך את קצות החוט בסוף התפירה.",g:"front",x:106,y:152},
- {n:4,he:"רגלית",en:"Presser foot",d:"לוחצת את הבד על שיני ההזנה ומושכת אותו תחתיה בזמן התפירה.",g:"needle",x:90,y:204},
- {n:5,he:"פלטת מחט",en:"Needle plate",d:"עם קווי הכוונה שמסייעים לשמור תפר ישר. הקו השני הוא שוליים של ½ אינץ׳ (13 מ״מ), השלישי 5/8 אינץ׳ (16 מ״מ).",g:"needle",x:140,y:200},
- {n:6,he:"תא אחסון נשלף",en:"Removable storage compartment",d:"מכיל את האביזרים. מושכים אותו שמאלה כדי לחשוף את הזרוע החופשית, לשרוולים, לצווארונים ולקצוות מכנסיים. מחזירים בדחיפה ימינה.",g:"front",x:60,y:218},
- {n:7,he:"מנוף תפירה לאחור",en:"Reverse sewing lever",d:"הופך את כיוון התפר, למשל לחיזוק תחילת תפר (backstitch).",g:"front",x:372,y:182},
- {n:8,he:"עצור כריכת הסליל",en:"Bobbin winding stopper",d:"קובע מתי הסליל מלא ומנתק את הכריכה אוטומטית.",g:"front",x:352,y:68},
- {n:9,he:"חוג רוחב תפר",en:"Stitch width dial",d:"מצר או מרחיב את התפר, ומזיז את המחט ימינה ושמאלה.",g:"front",x:262,y:98},
- {n:10,he:"חוג אורך תפר",en:"Stitch length dial",d:"מקצר או מאריך את התפר, וגם בוחר את התפרים הגמישים והכחולים (S1).",g:"front",x:312,y:98},
- {n:11,he:"בורר תפרים",en:"Stitch selector dial",d:"מציג את דגמי התפרים ואת שלבי חור הכפתור.",g:"front",x:190,y:98},
- {n:12,he:"חוג מתיחת חוט",en:"Thread tension dial",d:"מכוון את המתיחה לפי החוט, הבד והתפר. 3 עד 5 ברוב המקרים.",g:"front",x:78,y:68},
- {n:13,he:"ציר סליל אופקי",en:"Horizontal spool pin",d:"מחזיק את סליל החוט העליון עם פקק הסליל.",g:"back",x:251,y:34},
- {n:14,he:"ציר כריכת סליל",en:"Bobbin winding spindle",d:"מחזיק את הסליל התחתון בזמן הכריכה.",g:"back",x:300,y:34},
- {n:15,he:"חור לציר סליל שני",en:"Hole for second spool pin",d:"לציר נוסף (אופציונלי): סליל בעמידה, או שני סלילים יחד לתפירה במחט כפולה.",g:"back"},
- {n:16,he:"גלגל יד",en:"Handwheel",d:"מזיז את המחט ואת ידית המשיכה. מסובבים אותו תמיד לכיוונכם.",g:"back",x:428,y:102},
- {n:17,he:"מתג הפעלה ותאורה",en:"Power and light switch",d:"מדליק את המכונה ואת נורת התפירה יחד. מצב I הוא דלוק.",g:"back"},
- {n:18,he:"שקע חיבור ראשי",en:"Main plug socket",d:"מחברים אליו את כבל החשמל ואת הדוושה.",g:"back"},
- {n:19,he:"דיסקית מתיחה לכריכה",en:"Bobbin winding tension disk",d:"מחזיקה את החוט בהידוק בזמן כריכת הסליל, לכריכה חלקה.",g:"back"},
- {n:20,he:"מוביל חוט עליון",en:"Upper thread guide",d:"החוט העליון עובר בו בדרכו אל המכונה.",g:"front",x:236,y:56},
- {n:21,he:"לוחית פנים",en:"Face plate",d:"מכסה ומגן על המנגנון הפנימי. מסירים אותה להחלפת הנורה.",g:"front"},
- {n:22,he:"ידית נשיאה",en:"Handle",d:"להרמה ולהעברה של המכונה.",g:"front",x:190,y:22},
- {n:23,he:"ידית הרמת רגלית",en:"Presser foot lifter",d:"למעלה בזמן השחלה, למטה בזמן תפירה.",g:"back"},
- {n:24,he:"דוושה",en:"Foot controller",d:"קובעת את מהירות התפירה לפי הלחיצה. בלעדיה המכונה לא תפעל.",g:"back"},
- {n:25,he:"כבל חשמל",en:"Power cord",d:"מחבר את המכונה לשקע בקיר.",g:"back"}
+ {n:1,he:"מנוף משחילת החוט",en:"Needle threader lever",d:"מפעיל את משחילת החוט האוטומטית (אם קיימת בגרסה שלכם).",g:"front",v:"f",mx:28,my:150,tx:176,ty:152},
+ {n:2,he:"ידית משיכת החוט",en:"Thread take-up lever",d:"החוט עובר דרך העין שלה בכל השחלה. אם הוא לא בעין, המכונה נתקעת.",g:"front",v:"f",mx:28,my:70,tx:165,ty:78},
+ {n:3,he:"גוזם חוט",en:"Thread cutter",d:"חותך את קצות החוט בסוף התפירה.",g:"front",v:"f",mx:28,my:110,tx:131,ty:153},
+ {n:4,he:"רגלית",en:"Presser foot",d:"לוחצת את הבד על שיני ההזנה ומושכת אותו תחתיה בזמן התפירה.",g:"front",v:"f",mx:28,my:190,tx:172,ty:203},
+ {n:5,he:"פלטת מחט",en:"Needle plate",d:"עם קווי הכוונה שמסייעים לשמור תפר ישר. הקו השני הוא שוליים של ½ אינץ׳ (13 מ״מ), השלישי 5/8 אינץ׳ (16 מ״מ).",g:"front",v:"f",mx:28,my:230,tx:190,ty:218},
+ {n:6,he:"תא אחסון נשלף",en:"Removable storage compartment",d:"מכיל את האביזרים. מושכים אותו שמאלה כדי לחשוף את הזרוע החופשית, לשרוולים, לצווארונים ולקצוות מכנסיים. מחזירים בדחיפה ימינה.",g:"front",v:"f",mx:28,my:270,tx:160,ty:236},
+ {n:7,he:"מנוף תפירה לאחור",en:"Reverse sewing lever",d:"הופך את כיוון התפר, למשל לחיזוק תחילת תפר (backstitch).",g:"front",v:"f",mx:432,my:245,tx:236,ty:140},
+ {n:8,he:"עצור כריכת הסליל",en:"Bobbin winding stopper",d:"קובע מתי הסליל מלא ומנתק את הכריכה אוטומטית.",g:"front",v:"f",mx:432,my:30,tx:347,ty:61},
+ {n:9,he:"חוג רוחב תפר",en:"Stitch width dial",d:"מצר או מרחיב את התפר, ומזיז את המחט ימינה ושמאלה.",g:"front",v:"f",mx:432,my:70,tx:288,ty:70},
+ {n:10,he:"חוג אורך תפר",en:"Stitch length dial",d:"מקצר או מאריך את התפר, וגם בוחר את התפרים הגמישים והכחולים (S1).",g:"front",v:"f",mx:432,my:110,tx:338,ty:108},
+ {n:11,he:"בורר תפרים",en:"Stitch selector dial",d:"מציג את דגמי התפרים ואת שלבי חור הכפתור.",g:"front",v:"f",mx:432,my:175,tx:340,ty:165},
+ {n:12,he:"חוג מתיחת חוט",en:"Thread tension dial",d:"מכוון את המתיחה לפי החוט, הבד והתפר. 3 עד 5 ברוב המקרים.",g:"front",v:"f",mx:28,my:30,tx:205,ty:60},
+ {n:13,he:"ציר סליל אופקי",en:"Horizontal spool pin",d:"מחזיק את סליל החוט העליון עם פקק הסליל.",g:"back",v:"b",mx:28,my:60,tx:215,ty:58},
+ {n:14,he:"ציר כריכת סליל",en:"Bobbin winding spindle",d:"מחזיק את הסליל התחתון בזמן הכריכה.",g:"back",v:"b",mx:28,my:26,tx:130,ty:48},
+ {n:15,he:"חור לציר סליל שני",en:"Hole for second spool pin",d:"לציר נוסף (אופציונלי): סליל בעמידה, או שני סלילים יחד לתפירה במחט כפולה.",g:"back",v:"b",mx:28,my:94,tx:150,ty:72},
+ {n:16,he:"גלגל יד",en:"Handwheel",d:"מזיז את המחט ואת ידית המשיכה. מסובבים אותו תמיד לכיוונכם.",g:"back",v:"b",mx:28,my:135,tx:112,ty:135},
+ {n:17,he:"מתג הפעלה ותאורה",en:"Power and light switch",d:"מדליק את המכונה ואת נורת התפירה יחד. מצב I הוא דלוק.",g:"back",v:"b",mx:28,my:190,tx:135,ty:212},
+ {n:18,he:"שקע חיבור ראשי",en:"Main plug socket",d:"מחברים אליו את כבל החשמל ואת הדוושה.",g:"back",v:"b",mx:28,my:235,tx:137,ty:236},
+ {n:19,he:"דיסקית מתיחה לכריכה",en:"Bobbin winding tension disk",d:"מחזיקה את החוט בהידוק בזמן כריכת הסליל, לכריכה חלקה.",g:"back",v:"b",mx:432,my:26,tx:328,ty:60},
+ {n:20,he:"מוביל חוט עליון",en:"Upper thread guide",d:"החוט העליון עובר בו בדרכו אל המכונה.",g:"back",v:"b",mx:432,my:60,tx:338,ty:70},
+ {n:21,he:"לוחית פנים",en:"Face plate",d:"מכסה ומגן על המנגנון הפנימי. מסירים אותה להחלפת הנורה.",g:"back",v:"b",mx:432,my:130,tx:372,ty:110},
+ {n:22,he:"ידית נשיאה",en:"Handle",d:"להרמה ולהעברה של המכונה.",g:"back",v:"b",mx:432,my:95,tx:270,ty:52},
+ {n:23,he:"ידית הרמת רגלית",en:"Presser foot lifter",d:"למעלה בזמן השחלה, למטה בזמן תפירה.",g:"back",v:"b",mx:432,my:165,tx:352,ty:151},
+ {n:24,he:"דוושה",en:"Foot controller",d:"קובעת את מהירות התפירה לפי הלחיצה. בלעדיה המכונה לא תפעל.",g:"back",v:"b",mx:432,my:235,tx:330,ty:265},
+ {n:25,he:"כבל חשמל",en:"Power cord",d:"מחבר את המכונה לשקע בקיר.",g:"back",v:"b",mx:432,my:275,tx:405,ty:262}
 ];
-const hots=$("#hots"),info=$("#partInfo"),list=$("#partList");
+const info=$("#partInfo"),list=$("#partList");
 const NS="http://www.w3.org/2000/svg";
 PARTS.forEach(p=>{
   p.el=el("button","part",`<span class="num">${p.n}</span><span><b>${p.he}${p.g==="back"?'<span class="back-badge">בגב</span>':""}</b><small>${p.d}</small></span>`);
-  p.el.onclick=()=>selectPart(p.n,true);
+  p.el.onclick=()=>{showView(p.g==="back"?"back":"front");selectPart(p.n,true)};
   list.appendChild(p.el);
-  if(p.x!=null){
-    const g=document.createElementNS(NS,"g");g.setAttribute("class","hot");
-    g.innerHTML=`<circle class="halo" cx="${p.x}" cy="${p.y}" r="11"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="10"/><text x="${p.x}" y="${p.y+4}">${p.n}</text>`;
-    g.addEventListener("click",()=>selectPart(p.n,false));
-    hots.appendChild(g);p.hot=g;
-  }
+  const g=document.createElementNS(NS,"g");g.setAttribute("class","hot");g.setAttribute("data-n",p.n);
+  g.innerHTML=`<line x1="${p.mx}" y1="${p.my}" x2="${p.tx}" y2="${p.ty}" stroke="#c8322b" stroke-width="1.5" stroke-opacity=".7"/><circle cx="${p.tx}" cy="${p.ty}" r="3.5" fill="#c8322b" stroke="#fff"/><circle class="dot" cx="${p.mx}" cy="${p.my}" r="12"/><text x="${p.mx}" y="${p.my+4}">${p.n}</text>`;
+  g.addEventListener("click",()=>selectPart(p.n,false));
+  $(p.v==="b"?"#hots-back":"#hots-front").appendChild(g);p.hot=g;
 });
+function showView(v){
+  $("#mach-front").style.display=v==="front"?"":"none";$("#mach-back").style.display=v==="back"?"":"none";
+  [...$("#viewSeg").children].forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+}
+$("#viewSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showView(b.dataset.v)});
 function selectPart(n,scroll){
-  const p=PARTS.find(x=>x.n===n);
+  const p=PARTS.find(x=>x.n===n);showView(p.g==="back"?"back":"front");
   PARTS.forEach(q=>{q.el.classList.toggle("on",q.n===n);if(q.hot)q.hot.classList.toggle("on",q.n===n)});
   info.innerHTML=`<h3>${p.n}. ${p.he}</h3><div class="en">${p.en}</div><p style="margin:6px 0 0">${p.d}${p.g==="back"?' <i style="color:var(--teal)">(נמצא בגב המכונה)</i>':""}</p>`;
   if(scroll)info.scrollIntoView({behavior:"smooth",block:"center"});
@@ -420,17 +440,17 @@ checklist($("#ritual"),$("#ritBar"),"rit",[
 
 /* ready steps */
 const READY=[
- {t:"חיבור",b:"חברו את הדוושה ואת כבל החשמל לשקע הראשי שבגב המכונה, ואחר כך לקיר. המכונה עובדת רק כשהדוושה מחוברת. מצב I במתג מדליק גם את האור. ככל שלוחצים חזק יותר על הדוושה המכונה מהירה יותר.",x:`<div class="note"><b>הערה</b>אם התקע שלכם מהסוג שבו אחד הפינים רחב מהשני (נפוץ בארה״ב), הוא נכנס רק בכיוון אחד. אל תשנו אותו.</div>`},
+ {t:"חיבור",b:"חברו את הדוושה ואת כבל החשמל לשקע הראשי שבגב המכונה, ואחר כך לקיר. המכונה עובדת רק כשהדוושה מחוברת. מצב I במתג מדליק גם את האור. ככל שלוחצים חזק יותר על הדוושה המכונה מהירה יותר.",x:`<div class="note"><b>הערה</b>אם התקע שלכם מהסוג שבו אחד הפינים רחב מהשני (נפוץ בארה״ב), הוא נכנס רק בכיוון אחד. אל תשנו אותו. בישראל המתח הוא 220 וולט, וחנויות מציינות מכונה בגרסת 220 וולט עם תקע מקומי. בדקו את המדבקה שבגב המכונה לפני חיבור.</div>`},
  {t:"כריכת הסליל התחתון",b:"הניחו את סליל החוט ופקק בגודל מתאים על ציר הסליל. הפקק צריך לכסות את קצה הסליל כדי שהחוט ישתחרר חלק. לסלילים קטנים וצרים, הפקק הקטן.<br>1. החוט נכנס למוביל שבראש המכונה.<br>2. עוטפים אותו היטב סביב דיסקית המתיחה לכריכה.<br>3. מחזיקים את קצה החוט, מניחים את הסליל על הציר ודוחפים אותו ימינה עד שהוא ננעל.<br>4. לוחצים על הדוושה כמה סיבובים ועוצרים. חותכים את קצה החוט קרוב לסליל, וממשיכים לכרוך.<br>5. הסליל מפסיק להתכרך כשהוא מלא. דוחפים אותו שמאלה וחותכים את החוט.",x:`<div class="imp"><b>חשוב</b>רק סלילי SINGER שקופים מסוג Class 15. סלילי מתכת וסלילים אחרים עלולים לגרום להפסקות ולמכונה שלא תפעל.</div>`},
- {t:"הכנסת הסליל",b:"בצעו את שני הצעדים הראשונים כפי שמופיעים באיור במדריך ועל לוח הבסיס (הוצאת תא האחסון ופתיחת הכיסוי הצירי). אחר כך:<br>1. משכו את תפס בית הסליל והוציאו את בית הסליל.<br>2. החזיקו את בית הסליל ביד, והכניסו את הסליל כך שהחוט יוצא <b>בכיוון השעון</b>.<br>3. העבירו את החוט דרך החריץ הקטן שבצד, ואז מתחת למוביל המתכת, עד שהוא יוצא מאמצע הפתח בתחתית המוביל. יישמע קליק.<br>4. אוחזים בבית הסליל בתפס כשהתפס פונה אליכם, ומכניסים אותו לבית הסליל במכונה כך שהבליטה המתכתית ב־12 בשעון. תרגישו שהוא יושב. משחררים את התפס.",x:`<div class="imp"><b>חשוב</b>אם בית הסליל מרגיש רופף, נוטה לצד או לא נדחף עד הסוף, הוציאו אותו והחזירו עד שהוא יושב היטב. אחרת המכונה לא תתפור.</div>`},
+ {t:"הכנסת הסליל",b:"כבו את המכונה קודם (המדריך מזהיר: מתג כבוי לפני הכנסה או הוצאה של הסליל).<br>1. הסירו את תא האחסון הנשלף: מושכים אותו שמאלה.<br>2. פתחו את הכיסוי הצירי שמתחתיו: מורידים אותו כלפי מטה לכיוונכם.<br>3. משכו את תפס בית הסליל והוציאו את בית הסליל מהמחזיק שלו.<br>4. החזיקו את בית הסליל ביד, והכניסו את הסליל כך שהחוט יוצא <b>בכיוון השעון</b> (איור A במדריך).<br>5. העבירו את החוט דרך החריץ הקטן שבצד בית הסליל, ואז מתחת למוביל המתכת, עד שהוא יוצא מאמצע הפתח בתחתית המוביל. יישמע קליק (איור B).<br>6. אוחזים בבית הסליל בתפס כשהתפס פונה אליכם, ומכניסים אותו למחזיק כך שהבליטה המתכתית ב־12 בשעון. תרגישו שהוא יושב. משחררים את התפס.",x:`<div class="imp"><b>חשוב</b>אם בית הסליל מרגיש רופף, נוטה לצד או לא נדחף עד הסוף, הוציאו אותו והחזירו עד שהוא יושב היטב. אחרת המכונה לא תתפור.</div>`},
  {t:"השחלת החוט העליון",b:"1. סובבו את גלגל היד לכיוונכם עד שהמחט וידית המשיכה בגובה המרבי.<br>2. <b>הרימו את הרגלית.</b> בלי זה ההשחלה לא תתבצע נכון.<br>3. הניחו סליל ופקק על הציר.<br>4. העבירו את החוט דרך המוביל שבראש המכונה, והחזיקו אותו בשתי ידיים ומשכו אותו אל מוביל ההתנגדות המקדימה.<br>5. מורידים בערוץ הימני, סביב הפנייה ומעלים בערוץ השמאלי. בראש הערוץ השמאלי <b>מושחלים מאחור לפנים דרך העין של ידית המשיכה</b>. אחר כך יורדים שוב ועוברים במוביל החוט שלפני המחט.<br>6. משחילים את המחט מהחזית לגב, ומושכים כ־15 עד 20 ס״מ (6 עד 8 אינץ׳) מעבר לעין. אפשר להשתמש במשחילה האוטומטית.",x:`<div class="cau"><b>זהירות</b>אם החוט לא נכנס לעין של ידית המשיכה, המכונה תיתקע.</div>`},
- {t:"משחילת החוט האוטומטית",b:"1. הרימו את המחט לגובה המרבי בסיבוב גלגל היד לכיוונכם.<br>2. הורידו את המנוף עד הסוף, כך שסיכת הוו נכנסת לעין המחט.<br>3. הביאו את החוט סביב המוביל והניחו אותו מתחת לסיכת הוו.<br>4. שחררו את המנוף ואת קצה החוט ביחד. תיווצר לולאה בצד האחורי של עין המחט.<br>5. משכו את הלולאה דרך העין עד שקצה החוט עובר.<br>משכו כ־15 עד 20 ס״מ אחורה כדי שהמחט לא תשתחל מעצמה בהתחלה.",x:`<div class="note"><b>הערה</b>אין לכם מנוף כזה? ראו בפרק ״נתונים ומקורות״: יש גרסאות בלי משחילה. אז משחילים ידנית, כמו בשלב הקודם.</div>`},
+ {t:"משחילת החוט האוטומטית",b:"1. הרימו את המחט לגובה המרבי בסיבוב גלגל היד לכיוונכם.<br>2. הורידו את המנוף עד הסוף, כך שסיכת הוו נכנסת לעין המחט.<br>3. הביאו את החוט סביב המוביל והניחו אותו מתחת לסיכת הוו.<br>4. שחררו את המנוף ואת קצה החוט ביחד. תיווצר לולאה בצד האחורי של עין המחט.<br>5. משכו את הלולאה דרך העין עד שקצה החוט עובר.<br>משכו כ־15 עד 20 ס״מ אחורה כדי שהמחט לא תשתחל מעצמה בהתחלה.",x:`<div class="note"><b>תלוי גרסה</b>שלב זה לפי המדריך האנגלי. חנויות בישראל מציינות משחילה אוטומטית ב־2263, אבל לא בדקנו יחידה פיזית, ובאירופה יש מקורות שאומרים שאין. אין מנוף ליד המחט? משחילים ידנית כמו בשלב הקודם. פירוט בפרק ״נתונים ומקורות״.</div>`},
  {t:"הוצאת החוט התחתון",b:"1. סובבו את גלגל היד לכיוונכם, והורידו את המחט ואז הרימו אותה.<br>2. תוך כדי הסיבוב משכו קלות את החוט העליון. הוא יעלה לולאה של החוט התחתון דרך החור בפלטת המחט.<br>3. משכו את הלולאה, והעבירו את שני החוטים מתחת לרגלית אחורה.",x:`<div class="note"><b>הערה</b>אם הלולאה לא עולה, סובבו עוד סיבוב. אם עדיין לא, בדקו שהחוט לא נלכד על ידי תא האחסון או הכיסוי הצירי.</div>`}
 ];
 const rs=$("#readySteps");
 READY.forEach(s=>rs.appendChild(el("li","",`<b class="t">${s.t}</b>${s.b}${s.x||""}`)));
 /* only five steps are needed: bobbin winding..., keep title in sync */
-$("#ready .sub").textContent="חמישה שלבים, פעם אחת בהתחלה. אחר כך זה נהיה אוטומטי.";
+$("#ready .sub").textContent="חמישה שלבים, פעם אחת בהתחלה (לפי עמודים 10 עד 15 במדריך). אחר כך זה נהיה אוטומטי.";
 
 /* dials */
 function dial(min,max,from,to,color,showPointer){
